@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de productos</title>
+<!-- Plantilla fija del informe de productos de la skill dropshipping-videojuego.
+     NO se edita a mano: scripts/montar-informe.mjs mete los datos en el bloque <script id="datos"> y las fotos dentro del archivo.
+     Sin el nombre del proveedor en ningún texto: «el proveedor» (como en la web del juego).
+     Nunca el origen del producto ni su ID: ni en las casillas ni en la ficha (montar-informe.mjs los quita).
+     Mismo diseño que la web «Trata el dropshipping como un videojuego» (recursos.skilio.com/dropshipping-videojuego/). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #0b0e1f; --night-2: #151a36; --night-3: #1d2347;
+  --frame: #2b3163; --frame-2: #3a4280;
+  --ink: #f1ece1; --ink-2: #bdb8c9; --ink-3: #7f7c9c;
+  --gold: #f2c14e; --gold-2: #b8892a; --claude: #d97757;
+  --green: #5bbf5b; --red: #e5484d; --blue: #5fb3e6; --purple: #8f6bff;
+  --f-title: 'Press Start 2P', ui-monospace, monospace;
+  --f-num: 'Jersey 15', ui-monospace, monospace;
+  --f-text: 'Pixelify Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--night); }
+body { min-height: 100vh; background: var(--night); color: var(--ink); font: 400 15px/1.45 var(--f-text); -webkit-font-smoothing: none; }
+button, input, select { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+/* Cielo de píxeles */
+.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 12% 18%, #3a4280 50%, transparent 51%), radial-gradient(2px 2px at 78% 12%, #f2c14e 50%, transparent 51%),
+    radial-gradient(2px 2px at 44% 32%, #3a4280 50%, transparent 51%), radial-gradient(2px 2px at 88% 46%, #5fb3e6 50%, transparent 51%),
+    radial-gradient(2px 2px at 22% 64%, #3a4280 50%, transparent 51%), radial-gradient(2px 2px at 64% 78%, #8f6bff 50%, transparent 51%),
+    linear-gradient(180deg, #0b0e1f 0%, #141a3d 60%, #1a1f48 100%); }
+
+/* ---------- Cabecera: pantalla de título ---------- */
+.top { padding: 34px 20px 26px; text-align: center; border-bottom: 4px solid var(--ink); box-shadow: inset 0 -3px 0 #000, inset 0 -6px 0 var(--frame-2); background: rgba(5, 6, 15, .55); }
+.kicker { font: 400 18px/1 var(--f-num); letter-spacing: .06em; color: var(--claude); }
+.title { margin: 14px 0 16px; font: 400 clamp(20px, 4.2vw, 40px)/1.35 var(--f-title); color: var(--gold); text-shadow: 3px 3px 0 var(--gold-2), 6px 6px 0 #000; }
+.cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+.cat { padding: 3px 10px 2px; font: 400 18px/1.1 var(--f-num); color: #000; background: var(--gold); border: 3px solid #000; box-shadow: 3px 3px 0 #000; }
+.hud { display: grid; grid-template-columns: repeat(5, minmax(0, 150px)); justify-content: center; gap: 12px; }
+.kpi { padding: 10px 8px 9px; background: #05060f; border: 3px solid #000; box-shadow: 0 0 0 3px var(--frame-2), 4px 4px 0 3px #000; }
+.kpi b { display: block; font: 400 34px/1 var(--f-num); color: var(--gold); }
+.kpi span { display: block; margin-top: 4px; font: 400 15px/1.1 var(--f-num); color: var(--ink-2); letter-spacing: .03em; }
+.kpi--g b { color: var(--green); }
+.kpi--b b { color: var(--blue); }
+
+/* ---------- Controles ---------- */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 18px 40px; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.search { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #000; border: 3px solid var(--frame-2); }
+.search:focus-within { border-color: var(--gold); }
+.search input { flex: 1; min-width: 0; height: 42px; background: transparent; border: 0; outline: none; font-size: 15px; }
+.search input::placeholder { color: var(--ink-3); }
+.search i { width: 12px; height: 12px; border: 3px solid var(--ink-3); flex-shrink: 0; }
+select { height: 48px; padding: 0 12px; font: 400 19px/1 var(--f-num); background: #000; border: 3px solid var(--frame-2); cursor: pointer; }
+.seg { display: flex; border: 3px solid var(--frame-2); }
+.seg button { padding: 0 14px; font: 400 19px/1 var(--f-num); color: var(--ink-3); background: #05060f; border: 0; cursor: pointer; }
+.seg button[aria-pressed="true"] { color: #000; background: var(--gold); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { padding: 5px 12px 4px; font: 400 18px/1 var(--f-num); color: var(--ink-2); background: #05060f; border: 3px solid var(--frame-2); cursor: pointer; }
+.chip:hover { border-color: var(--gold); color: var(--ink); }
+.chip[aria-pressed="true"] { color: #000; background: var(--gold); border-color: #000; }
+.chip small { font-size: 15px; opacity: .7; margin-left: 4px; }
+.count { margin: 14px 0 12px; font: 400 18px/1 var(--f-num); color: var(--ink-3); }
+
+/* ---------- Tarjetas ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.card { position: relative; display: flex; flex-direction: column; background: var(--night-2); border: 3px solid #000; box-shadow: 0 0 0 3px var(--frame-2), 5px 5px 0 3px #000; cursor: pointer; transition: transform .1s steps(2); }
+.card:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--gold), 5px 8px 0 3px #000; }
+.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.ph { position: relative; aspect-ratio: 1; background: #fff; border-bottom: 3px solid #000; overflow: hidden; }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.rank { position: absolute; left: 8px; top: 8px; padding: 2px 7px 1px; font: 400 22px/1 var(--f-num); color: #000; background: var(--gold); border: 3px solid #000; }
+.score { position: absolute; right: 8px; top: 8px; min-width: 50px; padding: 3px 6px 2px; text-align: center; font: 400 26px/1 var(--f-num); color: #000; border: 3px solid #000; box-shadow: 2px 2px 0 #000; }
+.score small { display: block; font-size: 12px; line-height: 1; letter-spacing: .04em; }
+.s-hi { background: var(--green); } .s-mid { background: var(--gold); } .s-lo { background: var(--claude); }
+.body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 12px 12px 12px; }
+.ccat { font: 400 16px/1 var(--f-num); color: var(--claude); letter-spacing: .03em; }
+.name { font: 600 17px/1.2 var(--f-text); color: var(--ink); }
+.prob { font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: auto; }
+.n { padding: 5px 4px 4px; text-align: center; background: #05060f; border: 2px solid var(--frame); }
+.n span { display: block; font: 400 13px/1 var(--f-num); color: var(--ink-3); letter-spacing: .04em; }
+.n b { display: block; margin-top: 2px; font: 400 22px/1 var(--f-num); color: var(--ink); }
+.n small { display: block; font: 400 13px/1 var(--f-num); color: var(--ink-3); }
+.n--gold b { color: var(--gold); } .n--green b { color: var(--green); }
+.tags { display: flex; justify-content: space-between; align-items: center; gap: 6px; font: 400 16px/1 var(--f-num); color: var(--ink-2); }
+.meter { display: inline-flex; gap: 2px; vertical-align: -1px; }
+.meter i { width: 8px; height: 12px; background: var(--frame); }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 6px 8px 5px; font: 400 16px/1 var(--f-num); letter-spacing: .03em; color: #000; background: var(--gold); border: 3px solid #000; box-shadow: inset -2px -2px 0 rgba(0, 0, 0, .28), inset 2px 2px 0 rgba(255, 255, 255, .32), 3px 3px 0 #000; cursor: pointer; text-decoration: none; }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translate(3px, 3px); box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .3); }
+.btn--ghost { color: var(--ink); background: var(--night-3); box-shadow: inset 0 0 0 2px var(--frame-2), 3px 3px 0 #000; }
+.btn--claude { background: var(--claude); }
+.btn--big { min-height: 44px; font-size: 19px; }
+
+/* ---------- Tabla ---------- */
+.tablewrap { overflow-x: auto; border: 3px solid #000; box-shadow: 0 0 0 3px var(--frame-2), 5px 5px 0 3px #000; background: var(--night-2); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { position: sticky; top: 0; padding: 10px 8px; text-align: left; font: 400 17px/1 var(--f-num); color: var(--gold); background: #05060f; border-bottom: 3px solid var(--frame-2); cursor: pointer; white-space: nowrap; }
+td { padding: 8px; border-bottom: 2px solid var(--frame); vertical-align: middle; }
+td.num { font: 400 19px/1 var(--f-num); white-space: nowrap; }
+tr:hover td { background: var(--night-3); cursor: pointer; }
+.tprod { display: flex; align-items: center; gap: 10px; min-width: 220px; }
+.tprod img { width: 44px; height: 44px; object-fit: cover; border: 2px solid #000; background: #fff; }
+.tprod b { font-weight: 600; }
+.tbtn { min-height: 30px; padding: 4px 8px 3px; font-size: 15px; }
+
+/* ---------- Ficha ampliada ---------- */
+.ovl { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(5, 6, 15, .86); }
+.ovl[hidden] { display: none; }
+.modal { position: relative; width: min(980px, 100%); max-height: calc(100vh - 32px); overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: var(--night-2); border: 4px solid var(--ink); box-shadow: inset 0 0 0 3px #000, 8px 8px 0 #000; }
+.x { position: absolute; right: 10px; top: 10px; z-index: 2; width: 42px; height: 42px; font: 400 28px/1 var(--f-num); color: var(--ink); background: #000; border: 3px solid var(--ink); cursor: pointer; }
+.x:hover { color: var(--gold); border-color: var(--gold); }
+.gal { padding: 16px; border-right: 3px solid #000; }
+.main { position: relative; aspect-ratio: 1; background: #fff; border: 3px solid #000; }
+.main img { width: 100%; height: 100%; object-fit: contain; }
+.nav { position: absolute; top: 50%; translate: 0 -50%; width: 40px; height: 40px; font: 400 18px/1 var(--f-num); color: #000; background: var(--gold); border: 3px solid #000; cursor: pointer; }
+.nav--p { left: 8px; } .nav--n { right: 8px; }
+.thumbs { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; }
+.thumbs img { width: 56px; height: 56px; flex-shrink: 0; object-fit: cover; background: #fff; border: 3px solid var(--frame); cursor: pointer; opacity: .65; }
+.thumbs img.on { border-color: var(--gold); opacity: 1; }
+.info { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 18px; }
+.mtop { display: flex; align-items: center; gap: 10px; padding-right: 48px; }
+.mtop .score { position: static; }
+.mname { font: 600 21px/1.2 var(--f-text); }
+.mtitle { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; background: #05060f; border: 2px dashed var(--frame-2); }
+.mtitle p { flex: 1; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.mtitle p span { display: block; font: 400 14px/1 var(--f-num); color: var(--ink-3); margin-bottom: 3px; }
+.mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.mgrid .n b { font-size: 24px; }
+.bars { display: grid; gap: 6px; }
+.barr { display: grid; grid-template-columns: 96px minmax(0, 1fr) 32px; align-items: center; gap: 8px; font: 400 16px/1 var(--f-num); color: var(--ink-2); }
+.track { height: 14px; display: flex; gap: 2px; padding: 2px; background: #000; border: 2px solid var(--frame-2); }
+.track i { flex: 1; background: var(--frame); }
+.barr b { font-weight: 400; color: var(--ink); text-align: right; }
+.mbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.mbtns .btn { flex: 1 1 150px; }
+.hint { font: 400 15px/1.3 var(--f-num); color: var(--ink-3); }
+
+/* ---------- Pie ---------- */
+.foot { margin-top: 30px; padding: 14px 16px; background: #05060f; border: 2px dashed var(--frame-2); font-size: 13.5px; color: var(--ink-3); line-height: 1.5; }
+.foot b { color: var(--ink-2); font-weight: 600; }
+.foot a { color: var(--gold); }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; translate: -50% 0; padding: 10px 16px 9px; font: 400 20px/1 var(--f-num); color: #000; background: var(--green); border: 3px solid #000; box-shadow: 4px 4px 0 #000; opacity: 0; pointer-events: none; transition: opacity .2s steps(2); }
+.toast.on { opacity: 1; }
+.manual { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgba(5, 6, 15, .9); }
+.manual[hidden] { display: none; }
+.manual div { width: min(560px, 100%); padding: 16px; background: var(--night-2); border: 4px solid var(--ink); box-shadow: 8px 8px 0 #000; }
+.manual p { margin-bottom: 8px; font: 400 18px/1.2 var(--f-num); color: var(--gold); }
+.manual textarea { width: 100%; height: 200px; padding: 8px; font: 13px/1.4 ui-monospace, monospace; color: var(--ink); background: #000; border: 3px solid var(--frame-2); }
+.manual .btn { margin-top: 10px; }
+.empty { padding: 30px; text-align: center; color: var(--ink-3); font: 400 20px/1.3 var(--f-num); }
+
+@media (max-width: 760px) {
+  .top { padding: 22px 12px 18px; }
+  .hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi b { font-size: 28px; }
+  .wrap { padding: 16px 12px 30px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+  .modal { grid-template-columns: minmax(0, 1fr); }
+  .gal { border-right: 0; border-bottom: 3px solid #000; }
+  .main { aspect-ratio: 4 / 3; }
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<header class="top">
+  <p class="kicker">DROPSHIPPING COMO UN VIDEOJUEGO · TU INFORME</p>
+  <h1 class="title">INFORME DE<br>PRODUCTOS</h1>
+  <div class="cats" id="cats"></div>
+  <div class="hud" id="hud"></div>
+</header>
+<main class="wrap">
+  <div class="bar">
+    <label class="search"><i aria-hidden="true"></i><span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar producto…" autocomplete="off"></label>
+    <label class="sr" for="sort">Ordenar</label>
+    <select id="sort">
+      <option value="nota">ORDEN: NOTA</option>
+      <option value="beneficio">ORDEN: BENEFICIO</option>
+      <option value="mult">ORDEN: MARGEN (×)</option>
+      <option value="pedidos">ORDEN: PEDIDOS</option>
+      <option value="envio_dias">ORDEN: ENVÍO MÁS RÁPIDO</option>
+      <option value="coste">ORDEN: COSTE MÁS BAJO</option>
+    </select>
+    <div class="seg" role="group" aria-label="Vista"><button type="button" id="v-cards" aria-pressed="true">TARJETAS</button><button type="button" id="v-table" aria-pressed="false">TABLA</button></div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="tablewrap" id="tablewrap" hidden>
+    <table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
+  </div>
+  <footer class="foot" id="foot"></footer>
+</main>
+<div class="ovl" id="ovl" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Ficha del producto"></div></div>
+<div class="manual" id="manual" hidden><div><p>CÓPIALO A MANO (CTRL + C)</p><textarea id="manual-t" readonly></textarea><button class="btn" type="button" id="manual-x">LISTO</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="datos" type="application/json">{"categorias":["All Categories"],"categorias_es":["Todas las categorías"],"analizados":200,"fecha":"4 de noviembre de 2026","envio_a":"Estados Unidos","productos":[{"id":"66acfe6084be2c4c5745ed00","titulo":"Brass Roller Machine Rolling Handmade 70MM Cigarette Paper Gift","nombre":"Brass Roller Machine Rolling Handmade 70","categoria":"Productos del hogar","problema":"Facilita la vida diaria en casa.","coste":29.29,"envio":0,"venta":118.99,"pedidos":900900,"competidores":7,"saturacion":40,"envio_dias":11,"almacen":"US","valor":76,"imagen":"https://ae01.alicdn.com/kf/Se795d2fd19864de5850d2c92077d17feS.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/66acfe6084be2c4c5745ed00","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Se795d2fd19864de5850d2c92077d17feS.jpg"},{"id":"689666b458649ec89332a38f","titulo":"Car Vacuum Cleaner Portable Small Vacuum Cleaner For Multi Purpose Vehicles Small Household Pump Handheld Car Vacuum Cleaner","nombre":"Car Vacuum limpiador Portable Small Vacu","categoria":"Limpieza del hogar","problema":"Limpia a fondo sin esfuerzo.","coste":6.69,"envio":1.99,"venta":79.99,"pedidos":50000,"competidores":4,"saturacion":60,"envio_dias":12,"almacen":"CN","valor":80,"imagen":"https://ae01.alicdn.com/kf/S6d741c5c9cc24970836339888b4134745.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/689666b458649ec89332a38f","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S6d741c5c9cc24970836339888b4134745.jpg"},{"id":"662cab55f1a128161eaea82b","titulo":"New Car Wash Mop Cleaning Brush Telescoping Long Handle Cleaning Mop Retractable Bent Bar Car Wash Brush Car Cleaning Tools","nombre":"New Car Wash Mop Cleaning cepillo Telesc","categoria":"Cuidado personal","problema":"Limpia o cuida en profundidad.","coste":12.05,"envio":0,"venta":37.99,"pedidos":10000,"competidores":4,"saturacion":40,"envio_dias":12,"almacen":"US","valor":79,"imagen":"https://ae01.alicdn.com/kf/S3132154ef5fc4208ba6632f37c05f4126.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/662cab55f1a128161eaea82b","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S3132154ef5fc4208ba6632f37c05f4126.jpg"},{"id":"66c887ad13693bd4b961999a","titulo":"Garbage Picker Gripper With 360 ° Rotating Clip, 32 Inch Lightweight Heavy-Duty Elderly Gripper, Gripper, Elderly Grabbing Tool","nombre":"Garbage Picker Gripper With 360 ° Rotati","categoria":"Iluminación","problema":"Ilumina cualquier rincón sin cableado.","coste":6.52,"envio":1.99,"venta":39.99,"pedidos":10000,"competidores":4,"saturacion":60,"envio_dias":12,"almacen":"CN","valor":80,"imagen":"https://ae01.alicdn.com/kf/Se6347cbfbba84c64a3a54afd4304cb18x.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/66c887ad13693bd4b961999a","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Se6347cbfbba84c64a3a54afd4304cb18x.jpg"},{"id":"6783bedef69548182efdf0b5","titulo":"ROCKBROS Bicycle Tail Light Smart Brake Sensing Rear Bike Light Aluminum Waterproof Type-C MTB Road Warning Cycling Taillight","nombre":"ROCKBROS Bicycle Tail luz Smart Brake","categoria":"Iluminación","problema":"Ilumina cualquier rincón sin cableado.","coste":10.05,"envio":0,"venta":31.99,"pedidos":10000,"competidores":4,"saturacion":40,"envio_dias":12,"almacen":"CN","valor":79,"imagen":"https://ae01.alicdn.com/kf/S83df1a4376584b0686f6fbe0d8a98655h.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6783bedef69548182efdf0b5","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S83df1a4376584b0686f6fbe0d8a98655h.jpg"},{"id":"69b0446f67521c0001d0674e","titulo":"SEAMETAL Heavy-Duty Car Towel 1200GSM Super-Absorption Microfiber Drying Cloth Ultra-Soft Scratch-Free Car Detailing Towel","nombre":"SEAMETAL Heavy","categoria":"Coche y moto","problema":"Mantén tu coche limpio y ordenado.","coste":8.44,"envio":1.99,"venta":56.99,"pedidos":10000,"competidores":2,"saturacion":20,"envio_dias":11,"almacen":"US","valor":92,"imagen":"https://ae01.alicdn.com/kf/S0e2aa265a38341fc8f7e9ded2de4b0c3n.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/69b0446f67521c0001d0674e","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S0e2aa265a38341fc8f7e9ded2de4b0c3n.jpg"},{"id":"6553dff1f13c72920da4288a","titulo":"Baby Light Up Bath Toys Whale Automatic Sprinkler Bathtub Toys Pool Bathroom Shower Bath Toys for Toddlers Infant Kids Boy Gift","nombre":"Baby luz Up Bath Toys Whale Automatic","categoria":"Iluminación","problema":"Ilumina cualquier rincón sin cableado.","coste":6.15,"envio":1.99,"venta":28.99,"pedidos":5000,"competidores":1,"saturacion":60,"envio_dias":15,"almacen":"US","valor":85,"imagen":"https://ae01.alicdn.com/kf/S560bc9982ae342d99665883af14cc1b75.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6553dff1f13c72920da4288a","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S560bc9982ae342d99665883af14cc1b75.jpg"},{"id":"68a038a60c3ae8673b227ec7","titulo":"Auto Center Console Armrest Cushion With 2 Cup Holder Armrest Heightening Pad Auto Amrest Pillow Cover Pad for All Seasons","nombre":"Auto Center Console Armrest cojín With","categoria":"Organización del hogar","problema":"Organiza sin taladrar ni pegar.","coste":8.19,"envio":1.99,"venta":34.99,"pedidos":4000,"competidores":3,"saturacion":40,"envio_dias":10,"almacen":"US","valor":78,"imagen":"https://ae01.alicdn.com/kf/S31531c44161a40198458d27d925a9e9fo.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/68a038a60c3ae8673b227ec7","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S31531c44161a40198458d27d925a9e9fo.jpg"},{"id":"66af02f7ac9a615091202544","titulo":"Hydrogen-Rich Water Cup Portable Electric Hydrogen Rich Water Generator Bottle Titanium Quality Filter Healthcare Water Cup USB","nombre":"Hydrogen","categoria":"Gadgets del hogar","problema":"Mantén tu coche limpio y ordenado.","coste":22.75,"envio":0,"venta":129.99,"pedidos":5000,"competidores":4,"saturacion":40,"envio_dias":11,"almacen":"CN","valor":84,"imagen":"https://ae01.alicdn.com/kf/S058a684f5543411b97eea2946f303ee6h.png","enlace":"https://platform.autods.com/marketplace/hand-picked-products/66af02f7ac9a615091202544","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S058a684f5543411b97eea2946f303ee6h.png"},{"id":"68c8687ee4f2950001be8cd2","titulo":"LED Motion Sensor Light Night Light Wireless USB Under Cabinet Light For Kitchen Cabinet Bedroom Wardrobe Sensor Indoor Lighting","nombre":"LED Motion Sensor luz Night luz Wire","categoria":"Iluminación","problema":"Ilumina cualquier rincón sin cableado.","coste":6.92,"envio":1.99,"venta":51.99,"pedidos":5000,"competidores":4,"saturacion":60,"envio_dias":12,"almacen":"US","valor":80,"imagen":"https://ae01.alicdn.com/kf/Sa8110d3ab1dc4d1d854f3022697a31a9H.png","enlace":"https://platform.autods.com/marketplace/hand-picked-products/68c8687ee4f2950001be8cd2","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sa8110d3ab1dc4d1d854f3022697a31a9H.png"},{"id":"69f2867a6220020001616dd1","titulo":"Fast Charging Data Cord Flow Luminous USB Type C Cable 5A Fast Charging Cable Glowing LED Cable for Samsung Xiaomi IPhone Micro","nombre":"Fast Charging Data Cord Flow Luminous US","categoria":"Gadgets electrónicos","problema":"Resuelve problemas tecnológicos.","coste":5.66,"envio":0,"venta":30.99,"pedidos":5000,"competidores":4,"saturacion":60,"envio_dias":15,"almacen":"US","valor":80,"imagen":"https://ae01.alicdn.com/kf/S360f6c9c6bd842e6b07cd8eaf895476cy.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/69f2867a6220020001616dd1","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S360f6c9c6bd842e6b07cd8eaf895476cy.jpg"},{"id":"69558cd5e4b9c4000115ebf4","titulo":"50-Cube Ice Maker with Easy Press Cap Double Layer Ice Cube Maker Refrigerator Household Ice Storage Ice Box","nombre":"50","categoria":"Organización del hogar","problema":"Guarda y organiza sin desorden.","coste":5.33,"envio":1.99,"venta":64.99,"pedidos":5000,"competidores":3,"saturacion":20,"envio_dias":13,"almacen":"US","valor":90,"imagen":"https://ae01.alicdn.com/kf/S958f877f39054cfbb473bd4b1c1a8c27n.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/69558cd5e4b9c4000115ebf4","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S958f877f39054cfbb473bd4b1c1a8c27n.jpg"},{"id":"6854e0e44e2aa1b6a2f65811","titulo":"1W/1.5W/2.5W Outdoor Solar Fountain Suitable for Garden Pond Solar Fountain Pump Kit with 6 Nozzles for Garden Decoration","nombre":"1W","categoria":"Gadgets del hogar","problema":"Infla o vacía sin cansarte.","coste":8.85,"envio":1.99,"venta":36.99,"pedidos":5000,"competidores":4,"saturacion":60,"envio_dias":13,"almacen":"CN","valor":78,"imagen":"https://ae01.alicdn.com/kf/Sc98de9a3fb2947f68a794d8339ea7244G.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6854e0e44e2aa1b6a2f65811","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sc98de9a3fb2947f68a794d8339ea7244G.jpg"},{"id":"698c3e9b93e9080001717aba","titulo":"1/2/3PCS Hand-shooting Car Crash Cymbal Universal Auto Air Ventilation Port Clip-On Mini Drum Cymbals for All Types of Vehicles","nombre":"1","categoria":"Coche y moto","problema":"Mantén tu coche limpio y ordenado.","coste":5.29,"envio":1.99,"venta":26.99,"pedidos":5000,"competidores":3,"saturacion":20,"envio_dias":11,"almacen":"US","valor":90,"imagen":"https://ae01.alicdn.com/kf/S973cc09cc9ab44989353e7367eee5777a.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/698c3e9b93e9080001717aba","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S973cc09cc9ab44989353e7367eee5777a.jpg"},{"id":"6910522e90165a0001c1c303","titulo":"Party Games Magnetic Stones Game Interactive Magnet Board Strategy Game for Family Kids Adults High quality longest side 3.4cm","nombre":"Party Games Magnetic Stones Game Interac","categoria":"Productos del hogar","problema":"Facilita la vida diaria en casa.","coste":7.62,"envio":1.99,"venta":49.99,"pedidos":5000,"competidores":4,"saturacion":40,"envio_dias":12,"almacen":"CN","valor":84,"imagen":"https://ae01.alicdn.com/kf/Sffe2267f380848ed867583db8d489554V.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6910522e90165a0001c1c303","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sffe2267f380848ed867583db8d489554V.jpg"},{"id":"68d96b4aa8d8e00001bbe597","titulo":"Light Up Acrylic Message Board Rewritable DIY Children's Glowing Drawing Board Message Lamp With 7 Colorful Pens","nombre":"luz Up Acrylic Message Board Rewritabl","categoria":"Iluminación","problema":"Ilumina cualquier rincón sin cableado.","coste":7.69,"envio":1.99,"venta":44.99,"pedidos":4000,"competidores":8,"saturacion":60,"envio_dias":12,"almacen":"US","valor":66,"imagen":"https://ae01.alicdn.com/kf/S38ee90b3960548fab1248a01aa52690cB.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/68d96b4aa8d8e00001bbe597","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S38ee90b3960548fab1248a01aa52690cB.jpg"},{"id":"6913390f33aa6b0001c7fb98","titulo":"Soft Plush Children's Mat EVA Foam Puzzle Mat Long Hair Carpet Infant Developing Mat Rug Puzzle Interlock Keep Warm Playmat 30CM","nombre":"Soft Plush Children's alfombrilla EVA Fo","categoria":"Hogar y decoración","problema":"Refresca sin ruido ni instalación.","coste":12.39,"envio":0,"venta":62.99,"pedidos":4000,"competidores":4,"saturacion":20,"envio_dias":14,"almacen":"CN","valor":82,"imagen":"https://ae01.alicdn.com/kf/S4fc44991adf3437a9bec6f229e78ad02b.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6913390f33aa6b0001c7fb98","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S4fc44991adf3437a9bec6f229e78ad02b.jpg"},{"id":"6699c28978bfc5906277f258","titulo":"New Dog Paw Trimmer with LED Light Fully Waterproof Pet Hair Trimmer with LED Display Dog Clippers for Grooming 18mm Widen Blade","nombre":"New Dog Paw recortador with LED luz Full","categoria":"Cuidado personal","problema":"Ilumina cualquier rincón sin cableado.","coste":11.33,"envio":0,"venta":34.99,"pedidos":4000,"competidores":3,"saturacion":40,"envio_dias":13,"almacen":"CN","valor":75,"imagen":"https://ae01.alicdn.com/kf/S2a38ca7e41c04c6d98648c3678ba6cc6z.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6699c28978bfc5906277f258","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S2a38ca7e41c04c6d98648c3678ba6cc6z.jpg"},{"id":"66449e147268429cabf089d8","titulo":"Domino Train for kids Automatic Laying Electric Car Colorful Dominoes Set Brick Blocks Kits Games Educational Toys Girl Boy Gift","nombre":"Domino Train for kids Automatic Laying E","categoria":"Gadgets del hogar","problema":"Facilita el cuidado diario de tu gato.","coste":14.02,"envio":0,"venta":44.99,"pedidos":4000,"competidores":4,"saturacion":60,"envio_dias":12,"almacen":"US","valor":69,"imagen":"https://ae01.alicdn.com/kf/S1a322c095dab40578dedbad29e6a61e4V.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/66449e147268429cabf089d8","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S1a322c095dab40578dedbad29e6a61e4V.jpg"},{"id":"662f9db7dfc2383adcdc8922","titulo":"68 in 1 Electric Screwdriver Set 5 Torque Settings Precision Power Tool Magnetic Screw Driver Bits for iPhone Glasses Watch PC","nombre":"68 in 1 Eléctrico Screwdriver set 5 Torq","categoria":"Gadgets del hogar","problema":"Resuelve tareas del hogar fácilmente.","coste":23.59,"envio":0,"venta":99.99,"pedidos":4000,"competidores":3,"saturacion":40,"envio_dias":10,"almacen":"US","valor":78,"imagen":"https://ae01.alicdn.com/kf/Se6dfbfb9ab0a49ccb2a872da2ec24b9ap.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/662f9db7dfc2383adcdc8922","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Se6dfbfb9ab0a49ccb2a872da2ec24b9ap.jpg"},{"id":"673b0220a67a0a2266a1e49f","titulo":"Baby Head Protector Backpack Pillow For Kids 1-3 Y Toddler Children Soft PP Cotton Protective Cushion Cartoon Security Pillows","nombre":"Baby Head Protector Backpack Pillow For","categoria":"Postura y espalda","problema":"Mantén tu coche limpio y ordenado.","coste":7.05,"envio":1.99,"venta":34.99,"pedidos":3000,"competidores":4,"saturacion":60,"envio_dias":11,"almacen":"US","valor":67,"imagen":"https://ae01.alicdn.com/kf/H6ea9c9f9c4c74e708b4b354f9a0c5932x.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/673b0220a67a0a2266a1e49f","imagenes":[],"foto":"https://ae01.alicdn.com/kf/H6ea9c9f9c4c74e708b4b354f9a0c5932x.jpg"},{"id":"6777cd3864766ba0ecc63b78","titulo":"EDC Fidget Sliders Open Armor Spinning TopFidget Toys Stress Relief For Adults Magnetic Meta","nombre":"EDC Fidget Sliders Open Armor Spinning T","categoria":"Juguetes y hobbies","problema":"Entretiene y estimula la creatividad.","coste":14.95,"envio":0,"venta":91.99,"pedidos":4000,"competidores":3,"saturacion":20,"envio_dias":13,"almacen":"US","valor":84,"imagen":"https://ae01.alicdn.com/kf/S379c1d2ff8814fdfab620f7308aa580aG.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6777cd3864766ba0ecc63b78","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S379c1d2ff8814fdfab620f7308aa580aG.jpg"},{"id":"6585f4e520bc91eb30dbc199","titulo":"Children Art Frames Magnetic Front Open Changeable Kids Frametory for Poster Photo Drawing Paintings Pictures Display Home Decor","nombre":"Children Art Frames Magnetic Front Open","categoria":"Salud y alivio","problema":"Alivia molestias del día a día.","coste":10.22,"envio":0,"venta":49.99,"pedidos":4000,"competidores":4,"saturacion":60,"envio_dias":13,"almacen":"US","valor":73,"imagen":"https://ae01.alicdn.com/kf/Sb46ceb00e33743d7b039b40fb0cf78a0Y.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6585f4e520bc91eb30dbc199","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sb46ceb00e33743d7b039b40fb0cf78a0Y.jpg"},{"id":"678dceb213c1b9c3749131eb","titulo":"Microscope for Kids Pocket Portable 2 Inch IPS Screen 1000X Handheld Digital Microscopes with 8 Adjustable LED Lights","nombre":"Microscope for Kids Pocket Portable 2 In","categoria":"Iluminación","problema":"Ilumina cualquier rincón sin cableado.","coste":26.19,"envio":0,"venta":79.99,"pedidos":4000,"competidores":4,"saturacion":60,"envio_dias":13,"almacen":"US","valor":69,"imagen":"https://ae01.alicdn.com/kf/Sfdc7d72f76c64a8a8070dbcad915706f4.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/678dceb213c1b9c3749131eb","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sfdc7d72f76c64a8a8070dbcad915706f4.jpg"},{"id":"691adba826b3c90001aee020","titulo":"Sonic Waterproof Facial Cleansing Brush Rechargeable Scrubber Exfoliating Vibrating Deep Clean Face Cleaner Skin Care Tool","nombre":"Sonic Waterproof facial Cleansing cepill","categoria":"Limpieza del hogar","problema":"Limpia y cuida la piel en minutos.","coste":10.75,"envio":0,"venta":60.99,"pedidos":3000,"competidores":4,"saturacion":40,"envio_dias":13,"almacen":"US","valor":72,"imagen":"https://ae01.alicdn.com/kf/Sbb1a398822b14da880cdb2589614f3e9s.png","enlace":"https://platform.autods.com/marketplace/hand-picked-products/691adba826b3c90001aee020","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sbb1a398822b14da880cdb2589614f3e9s.png"},{"id":"686f3fb74b082d315b93ee85","titulo":"TARKA Inflatable Camping Mats Air Mattress With Pillow Outdoor Tourist Sleeping Pad Self-Inflating Mattress For Hiking Climbing","nombre":"TARKA Inflatable Camping Mats Air Mattre","categoria":"Hogar y decoración","problema":"Mejora el aspecto de tu hogar.","coste":25.39,"envio":0,"venta":75.99,"pedidos":3000,"competidores":3,"saturacion":70,"envio_dias":12,"almacen":"US","valor":62,"imagen":"https://ae01.alicdn.com/kf/S32461169dd0c46d4be2af6a12f176e36w.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/686f3fb74b082d315b93ee85","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S32461169dd0c46d4be2af6a12f176e36w.jpg"},{"id":"69183eb02129ec00017a4258","titulo":"30*60cm Electric Heating Pads for Back Neck Shoulder Home Office Washable Winter Warm Blanket 4 Timer 9 Temperature Control","nombre":"30*60cm Eléctrico Heating Pads for espal","categoria":"Postura y espalda","problema":"Alivia la tensión cervical.","coste":11.55,"envio":0,"venta":54.99,"pedidos":2000,"competidores":3,"saturacion":20,"envio_dias":12,"almacen":"US","valor":71,"imagen":"https://ae01.alicdn.com/kf/S7845fc47953a4824b062dd11d3aa728c6.png","enlace":"https://platform.autods.com/marketplace/hand-picked-products/69183eb02129ec00017a4258","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S7845fc47953a4824b062dd11d3aa728c6.png"},{"id":"691e246a68b4fc00012e51fc","titulo":"Adults Kid Catching Sticks Game Falling Sticks Catching Sensory Toy Drop Catch Win Reaction Training Reflex Challenge Party Game","nombre":"Adults Kid Catching Sticks Game Falling","categoria":"Mascotas","problema":"Facilita el cuidado diario de tu gato.","coste":10.27,"envio":0,"venta":34.99,"pedidos":4000,"competidores":4,"saturacion":40,"envio_dias":14,"almacen":"CN","valor":74,"imagen":"https://ae01.alicdn.com/kf/S1b6ddbd956d64cafad7798d843b316f8i.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/691e246a68b4fc00012e51fc","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S1b6ddbd956d64cafad7798d843b316f8i.jpg"},{"id":"66a45272403924e2434d6ab0","titulo":"Miwayer 128 Hz Tuning Fork Set Weighted Bio-Acoustic Tuning Fork for Healing Chakra,Sound Therapy,Reliever Stress","nombre":"Miwayer 128 Hz Tuning Fork set Weighted","categoria":"Productos del hogar","problema":"Facilita la vida diaria en casa.","coste":5.55,"envio":1.99,"venta":69.99,"pedidos":4000,"competidores":8,"saturacion":60,"envio_dias":11,"almacen":"CN","valor":66,"imagen":"https://ae01.alicdn.com/kf/S6efa507f4ecc42f6ae9e38d9a6383e35h.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/66a45272403924e2434d6ab0","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S6efa507f4ecc42f6ae9e38d9a6383e35h.jpg"},{"id":"67523ce8dbf199e45c8ce5b2","titulo":"Rubber Silicone Shower Barrier Water Stopper Bathroom Waterproof Strip Water Retaining Strip Bendable Door Bottom Sealing Strip","nombre":"Rubber Silicone Shower Barrier Water Sto","categoria":"Productos del hogar","problema":"Facilita la vida diaria en casa.","coste":5.45,"envio":1.99,"venta":60.99,"pedidos":4000,"competidores":5,"saturacion":40,"envio_dias":11,"almacen":"US","valor":76,"imagen":"https://ae01.alicdn.com/kf/S2e836d74f3e3479699ea12b280bc3932H.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/67523ce8dbf199e45c8ce5b2","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S2e836d74f3e3479699ea12b280bc3932H.jpg"},{"id":"68f6be575f28e100018bf2fa","titulo":"Perfume Humidifier Ultrasonic Air Humidifier With LED Lighting Simulation Colorful Flame Fragrance Machine","nombre":"Perfume Humidifier Ultrasonic Air Humidi","categoria":"Iluminación","problema":"Ilumina cualquier rincón sin cableado.","coste":9.75,"envio":1.99,"venta":59.99,"pedidos":3000,"competidores":3,"saturacion":40,"envio_dias":13,"almacen":"CN","valor":74,"imagen":"https://ae01.alicdn.com/kf/Sed26a1b1869943dab1948a817814064a5.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/68f6be575f28e100018bf2fa","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sed26a1b1869943dab1948a817814064a5.jpg"},{"id":"688d7099e1fefe1ad3d936df","titulo":"3 LED Night Light Rechargeable Sunflower Lights Interior Lighting Bedroom Bedside Desktop Decoration Table Lamp Night Lamps","nombre":"3 LED Night luz Rechargeable Sunflower","categoria":"Iluminación","problema":"Ilumina cualquier rincón sin cableado.","coste":15.59,"envio":0,"venta":127.99,"pedidos":3000,"competidores":3,"saturacion":40,"envio_dias":12,"almacen":"US","valor":74,"imagen":"https://ae01.alicdn.com/kf/Sb4edd947369f459094cbd3d967fff6320.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/688d7099e1fefe1ad3d936df","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sb4edd947369f459094cbd3d967fff6320.jpg"},{"id":"694cedf975eadc0001c75fcf","titulo":"Yogurt Filter Food Strainer Greek Yogurt Machine Filter Screen Cold Extraction Whey Separation Tools Cheese Moisture Seperator","nombre":"Yogurt filtro Food Strainer Greek Yogurt","categoria":"Cocina y utensilios","problema":"Resuelve tareas del hogar fácilmente.","coste":10.85,"envio":0,"venta":54.99,"pedidos":2000,"competidores":4,"saturacion":60,"envio_dias":12,"almacen":"CN","valor":62,"imagen":"https://ae01.alicdn.com/kf/S5c2ea88ba715407793349b94c6743c3bi.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/694cedf975eadc0001c75fcf","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S5c2ea88ba715407793349b94c6743c3bi.jpg"},{"id":"6576a2fda5c65bde6ba32223","titulo":"Climbing Stairs Track Toys Electric Duck DIY Rail Racing Track Roller Coaster Toys Set Light Music Educational Toy For Kids Gift","nombre":"Climbing Stairs Track Toys Eléctrico Duc","categoria":"Gadgets del hogar","problema":"Aprovecha el espacio al máximo.","coste":6.82,"envio":1.99,"venta":42.99,"pedidos":2000,"competidores":4,"saturacion":40,"envio_dias":11,"almacen":"CN","valor":66,"imagen":"https://ae01.alicdn.com/kf/Sd1ba3d8f127c4dbfb118699a7eb0e3c6r.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6576a2fda5c65bde6ba32223","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sd1ba3d8f127c4dbfb118699a7eb0e3c6r.jpg"},{"id":"67d2bfa7ccfd5f6955400497","titulo":"25cm Simulation Highland Cow Plush Animal Doll Soft Stuffed Highland Cow Plush Toy Kawaii Kids Baby Gift Toy Home Room Decor","nombre":"25cm Simulation Highland Cow Plush Anima","categoria":"Bebé y niños","problema":"Facilita el cuidado de los más pequeños.","coste":8.19,"envio":1.99,"venta":69.99,"pedidos":3000,"competidores":2,"saturacion":30,"envio_dias":14,"almacen":"US","valor":78,"imagen":"https://ae01.alicdn.com/kf/S4c70aada67a248bbaf4aa35b61913627Y.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/67d2bfa7ccfd5f6955400497","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S4c70aada67a248bbaf4aa35b61913627Y.jpg"},{"id":"6777f3fbc041f9a51247820a","titulo":"70*60cm Kawaii Cat Paw Plush Toys Cute Soft Stuffed Floor Cushion Chair Sofa Butt Pad for Home Room Decoration Office Nap Dolls","nombre":"70*60cm Kawaii Cat Paw Plush Toys Cute S","categoria":"Hogar y decoración","problema":"Facilita el cuidado diario de tu gato.","coste":13.49,"envio":0,"venta":55.99,"pedidos":2000,"competidores":4,"saturacion":60,"envio_dias":11,"almacen":"CN","valor":60,"imagen":"https://ae01.alicdn.com/kf/S75202707bef74abdbc532f58fa511a65j.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/6777f3fbc041f9a51247820a","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S75202707bef74abdbc532f58fa511a65j.jpg"},{"id":"696599ac109bd3000178a58e","titulo":"Multifunctional Stainless Steel Kitchen Peeler Fruit Vegetable Potato Carrot Cucumber Grater Julienne Durable Vegetable Slicer","nombre":"Multifunctional Stainless Steel Kitchen","categoria":"Cocina y utensilios","problema":"Ahorra tiempo cocinando cada día.","coste":6.12,"envio":1.99,"venta":47.99,"pedidos":2000,"competidores":3,"saturacion":40,"envio_dias":10,"almacen":"US","valor":68,"imagen":"https://ae01.alicdn.com/kf/Sf2e719d8d9bd4f15837c894f3086ef80E.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/696599ac109bd3000178a58e","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sf2e719d8d9bd4f15837c894f3086ef80E.jpg"},{"id":"696e2a47cc9f880001d31921","titulo":"1PC Car Paint Thickness Tester Gauge Auto Paint Cars Paint Crash Check Test Paint Tester With Magnetic Tip Scale","nombre":"1PC Car Paint Thickness Tester Gauge Aut","categoria":"Salud y alivio","problema":"Mantén tu coche limpio y ordenado.","coste":6.29,"envio":1.99,"venta":27.99,"pedidos":2000,"competidores":3,"saturacion":20,"envio_dias":11,"almacen":"US","valor":71,"imagen":"https://ae01.alicdn.com/kf/S2b54733dfca64b1ba9da05aa96364b802.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/696e2a47cc9f880001d31921","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S2b54733dfca64b1ba9da05aa96364b802.jpg"},{"id":"69da13445d06a100018aadce","titulo":"51Pcs Floor Tile Leveling System Clips Spacers for Porcelain Ceramic Tile Laying Wall Fixing Construction Tools Leveler Kit","nombre":"51Pcs Floor Tile Leveling System Clips S","categoria":"Bricolaje y herramientas","problema":"Resuelve tareas del hogar fácilmente.","coste":7.29,"envio":1.99,"venta":98.99,"pedidos":2000,"competidores":3,"saturacion":40,"envio_dias":12,"almacen":"US","valor":68,"imagen":"https://ae01.alicdn.com/kf/Se78c0153ccb14081acb73c5e8ddc39cfo.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/69da13445d06a100018aadce","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Se78c0153ccb14081acb73c5e8ddc39cfo.jpg"},{"id":"693db6331804a8000102b6f5","titulo":"SEAMETAL Car Windshield Sun Shade Five-layer Front Window Sunshade Windshield Sun Protection Cover UV Blocker Summer Car Covers","nombre":"SEAMETAL Car Windshield Sun Shade Five","categoria":"Protección y seguridad","problema":"Mantén tu coche limpio y ordenado.","coste":6.39,"envio":1.99,"venta":25.99,"pedidos":2000,"competidores":2,"saturacion":30,"envio_dias":17,"almacen":"CN","valor":70,"imagen":"https://ae01.alicdn.com/kf/S621f62036a504c53b6c836ccaa7da85dg.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/693db6331804a8000102b6f5","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S621f62036a504c53b6c836ccaa7da85dg.jpg"},{"id":"68ea55996088b60001732a89","titulo":"4-in-1 Multifunctional Magnetic mini Selfie Stick with 360° Rotation Wireless Bluetooth Control Magnetic Phone Holder","nombre":"4","categoria":"Organización del hogar","problema":"Organiza sin taladrar ni pegar.","coste":9.79,"envio":1.99,"venta":81.99,"pedidos":2000,"competidores":4,"saturacion":60,"envio_dias":12,"almacen":"CN","valor":62,"imagen":"https://ae01.alicdn.com/kf/S3c42a028b36144a789e7a972337d51dc3.png","enlace":"https://platform.autods.com/marketplace/hand-picked-products/68ea55996088b60001732a89","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S3c42a028b36144a789e7a972337d51dc3.png"},{"id":"67faada3212923bbcef92bda","titulo":"Shower Filter Four Modes Bathroom Accessories Head Massage Showerhead Replete for Shower Heads Knobs Showers Parts Fixture Home","nombre":"Shower filtro Four Modes Bathroom Access","categoria":"Cocina y utensilios","problema":"Ahorra tiempo en la cocina.","coste":6.85,"envio":1.99,"venta":99.99,"pedidos":2000,"competidores":4,"saturacion":40,"envio_dias":11,"almacen":"US","valor":66,"imagen":"https://ae01.alicdn.com/kf/S41fe80a5486846fdae8da9170b7f3ed3d.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/67faada3212923bbcef92bda","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S41fe80a5486846fdae8da9170b7f3ed3d.jpg"},{"id":"68517d5221ca106bae88e508","titulo":"Hair ends Trimmer Split Remover Dry Damaged Brittle Professional Automatic Trim Split for Women Cordless Hair cutting machine","nombre":"Hair ends recortador Split removedor Dry","categoria":"Cuidado personal","problema":"Cuídate mejor sin salir de casa.","coste":14.49,"envio":0,"venta":94.99,"pedidos":1000,"competidores":4,"saturacion":40,"envio_dias":10,"almacen":"CN","valor":60,"imagen":"https://ae01.alicdn.com/kf/Sf1610f271b784e58bb565739425be184u.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/68517d5221ca106bae88e508","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sf1610f271b784e58bb565739425be184u.jpg"},{"id":"692ceb26769055000138dc13","titulo":"Square Drill Hole Opener Electric Hammer Hole Expansion Plumber Electrician Wall Slotting Installation Socket Tool Accessories","nombre":"Square Drill Hole Opener Eléctrico Hamme","categoria":"Gadgets del hogar","problema":"Abre sin esfuerzo cualquier tapa.","coste":7.89,"envio":1.99,"venta":24.99,"pedidos":1000,"competidores":3,"saturacion":40,"envio_dias":13,"almacen":"US","valor":57,"imagen":"https://ae01.alicdn.com/kf/S17a8114bebfa40019f43d205d5d52eadM.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/692ceb26769055000138dc13","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S17a8114bebfa40019f43d205d5d52eadM.jpg"},{"id":"671f0ef59a9d11dc7258bf1a","titulo":"Portable Baby Boy WC Toilet Seat Baby Girl Pot Toilet Bowl Foldable Potty Training Pot Outdoor Travel Pots Child Seat Baby Potty","nombre":"Portable Baby Boy WC Toilet Seat Baby Gi","categoria":"Aire libre","problema":"Disfruta más del exterior.","coste":9.69,"envio":1.99,"venta":34.99,"pedidos":2000,"competidores":3,"saturacion":20,"envio_dias":13,"almacen":"US","valor":69,"imagen":"https://ae01.alicdn.com/kf/Sfa42fc4762f34296b561fae798b23a1ew.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/671f0ef59a9d11dc7258bf1a","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sfa42fc4762f34296b561fae798b23a1ew.jpg"},{"id":"698c43ec840b890001766ccc","titulo":"1 set of embroidery embroidery books, stitch books, DIY stitch books, embroidery sewing books, embroidery sewing books, embroide","nombre":"1 set of embroidery embroidery books","categoria":"Productos del hogar","problema":"Facilita la vida diaria en casa.","coste":5.55,"envio":1.99,"venta":69.99,"pedidos":2000,"competidores":4,"saturacion":40,"envio_dias":12,"almacen":"US","valor":66,"imagen":"https://ae01.alicdn.com/kf/S0ffdead5230d448f850ad9368c91b297A.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/698c43ec840b890001766ccc","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S0ffdead5230d448f850ad9368c91b297A.jpg"},{"id":"694e1a1adce0ca00014e62a0","titulo":"HOMEFISH Little Yellow Duck Baby Bath Thermometer Waterproof Floating Temperature Sensor Safe Shower Water Indicator for Babies","nombre":"HOMEFISH Little Yellow Duck Baby Bath Th","categoria":"Mascotas","problema":"Facilita el cuidado diario de tu gato.","coste":7.19,"envio":1.99,"venta":35.99,"pedidos":2000,"competidores":3,"saturacion":40,"envio_dias":12,"almacen":"CN","valor":68,"imagen":"https://ae01.alicdn.com/kf/S239042b60931459e9eb0dd05e76a70ef7.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/694e1a1adce0ca00014e62a0","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S239042b60931459e9eb0dd05e76a70ef7.jpg"},{"id":"67dffcba84145371e3521ed4","titulo":"Travel Personal Anti-theft Crossbody Bag Sports Running Invisible Wallet Leisure Multi-functional Anti-splash Men's Chest Bag","nombre":"Travel Personal Anti","categoria":"Deporte y fitness","problema":"Mejora tu rendimiento deportivo.","coste":6.74,"envio":1.99,"venta":56.99,"pedidos":2000,"competidores":10,"saturacion":60,"envio_dias":12,"almacen":"US","valor":50,"imagen":"https://ae01.alicdn.com/kf/S2065d32ea34e4ff99873ad6117c9c1c2s.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/67dffcba84145371e3521ed4","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S2065d32ea34e4ff99873ad6117c9c1c2s.jpg"},{"id":"689381deddc1273ce08a0faa","titulo":"LIGE Quartz Man Watch Fashion Luxury Creative Roulette Game Dial Design Leather Casual Life Waterproof Watches for Men Gifts+Box","nombre":"LIGE Quartz Man Watch Fashion Luxury Cre","categoria":"Productos del hogar","problema":"Facilita la vida diaria en casa.","coste":17.45,"envio":0,"venta":64.99,"pedidos":2000,"competidores":4,"saturacion":60,"envio_dias":14,"almacen":"CN","valor":59,"imagen":"https://ae01.alicdn.com/kf/S125eeab6a4c64896b973a78047b15bd4B.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/689381deddc1273ce08a0faa","imagenes":[],"foto":"https://ae01.alicdn.com/kf/S125eeab6a4c64896b973a78047b15bd4B.jpg"},{"id":"68b39722e498fd9b2495c5e4","titulo":"Auto Straps For Cargo Tape Retractable Belts For Motorcycles Ratchet Strap For Load Luggage Strap Ratchet Tensioner Belt For Car","nombre":"Auto Straps For Cargo Tape Retractable B","categoria":"Coche y moto","problema":"Mantén tu coche limpio y ordenado.","coste":26.39,"envio":0,"venta":77.99,"pedidos":2000,"competidores":4,"saturacion":60,"envio_dias":12,"almacen":"CN","valor":56,"imagen":"https://ae01.alicdn.com/kf/Sc6de843e9f694ca1a3fed9504c084b2d3.jpg","enlace":"https://platform.autods.com/marketplace/hand-picked-products/68b39722e498fd9b2495c5e4","imagenes":[],"foto":"https://ae01.alicdn.com/kf/Sc6de843e9f694ca1a3fed9504c084b2d3.jpg"}]}</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = (v, d = 2) => (v == null || isNaN(v) ? '—' : Number(v).toFixed(d).replace('.', ','));
+  const usd = (v) => (v == null || isNaN(v) ? '—' : '$' + num(v));
+  const miles = (v) => (v == null ? '—' : Number(v).toLocaleString('es-ES'));
+  const clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+
+  let D;
+  try { D = JSON.parse($('#datos').textContent); } catch (e) { D = null; }
+  if (!D || !Array.isArray(D.productos) || !D.productos.length) {
+    $('#grid').innerHTML = '<p class="empty">Sin datos todavía: ejecuta scripts/montar-informe.mjs con tu informe-datos.json.</p>';
+    return;
+  }
+
+  /* Nota (0-100), siempre con la misma fórmula:
+     24 % margen · 24 % ventas · 20 % competencia · 14 % envío · 18 % valor percibido */
+  const P = D.productos.map((p, i) => {
+    const coste = +p.coste || 0, envio = +p.envio || 0, venta = +p.venta || 0;
+    const mult = coste ? venta / coste : 0;
+    const s = {
+      margen: clamp(mult / 5 * 100),
+      ventas: clamp(Math.log10((+p.pedidos || 0) + 1) / Math.log10(5000) * 100),
+      competencia: clamp(100 - (+p.competidores || 0) * 8 - (+p.saturacion || 0) * 0.6),
+      envio: clamp(100 - Math.max(0, (p.envio_dias == null ? 20 : +p.envio_dias) - 5) * 5.3),
+      valor: clamp(p.valor == null ? 60 : +p.valor)
+    };
+    const nota = Math.round((0.24 * s.margen + 0.24 * s.ventas + 0.2 * s.competencia + 0.14 * s.envio + 0.18 * s.valor) * 10) / 10;
+    const imgs = [p.imagen].concat(p.imagenes || []).filter(Boolean).filter((u, k, a) => a.indexOf(u) === k);
+    return Object.assign({}, p, { i, coste, envio, venta, mult: Math.round(mult * 10) / 10, beneficio: Math.round((venta - coste - envio) * 100) / 100, s, nota, imgs,
+      nombre: p.nombre || String(p.titulo || '').slice(0, 40) });
+  });
+  P.sort((a, b) => b.nota - a.nota).forEach((p, k) => { p.rank = k + 1; });
+
+  const avg = (k) => P.reduce((t, p) => t + (+p[k] || 0), 0) / P.length;
+  const cats = (D.categorias_es && D.categorias_es.length ? D.categorias_es : D.categorias || []);
+  $('#cats').innerHTML = cats.map((c) => `<span class="cat">${esc(c)}</span>`).join('');
+  $('#hud').innerHTML = [
+    ['', P.length, 'PRODUCTOS'],
+    ['', miles(D.analizados || P.length), 'ANALIZADOS'],
+    ['kpi--g', '×' + num(avg('mult'), 1), 'MARGEN MEDIO'],
+    ['kpi--g', usd(avg('beneficio')).replace(/,\d\d$/, ''), 'BENEFICIO / UD.'],
+    ['kpi--b', Math.round(avg('envio_dias')) + ' D', 'ENVÍO MEDIO']
+  ].map(([c, v, l]) => `<div class="kpi ${c}"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  /* El título del documento es siempre «Informe de productos» (las categorías van en la cabecera) */
+
+  const sCls = (n) => (n >= 80 ? 's-hi' : n >= 65 ? 's-mid' : 's-lo');
+  const meter = (p) => {
+    const lvl = Math.max(0, Math.min(5, Math.round((+p.competidores || 0) / 8 * 2.5 + (+p.saturacion || 0) / 60 * 2.5)));
+    const col = lvl <= 2 ? 'var(--green)' : lvl <= 3 ? 'var(--gold)' : 'var(--red)';
+    let h = '';
+    for (let k = 0; k < 5; k++) h += `<i style="${k < lvl ? 'background:' + col : ''}"></i>`;
+    return `<span class="meter" title="Competencia: ${esc(p.competidores || 0)} rivales · saturación ${esc(p.saturacion || 0)} %">${h}</span>`;
+  };
+  const img = (p, k = 0) => p.imgs[k] || '';
+
+  /* ---------- Lo que se copia: la ficha (la web del juego la pega en el inventario, misión 2.4) ---------- */
+  const envioA = D.envio_a || '';
+  const ficha = (p) => [
+    'FICHA · DROPSHIPPING COMO UN VIDEOJUEGO',
+    `Nombre: ${p.nombre}`,
+    `Título original: ${p.titulo}`,
+    `Coste: ${num(p.coste)}`,
+    `Envío: ${num(p.envio)}`,
+    envioA ? `Destino del envío: ${envioA}` : '',
+    `Precio de venta: ${num(p.venta)}`,
+    p.id ? `ID de catálogo: ${p.id}` : '',
+    p.enlace ? `Enlace: ${p.enlace}` : '',
+    /* La foto principal, con su enlace original (la web del juego la enseña en el inventario) */
+    /^https?:\/\//.test(p.foto || '') ? `Foto: ${p.foto}` : ''
+  ].filter(Boolean).join('\n');
+  const toast = $('#toast');
+  let tt = null;
+  function say(t) { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1600); }
+  function manual(text) { $('#manual-t').value = text; $('#manual').hidden = false; $('#manual-t').select(); }
+  function oldCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function copy(text, label) {
+    const done = () => say(label);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => (oldCopy(text) ? done() : manual(text)));
+    } else if (oldCopy(text)) done(); else manual(text);
+  }
+  $('#manual-x').addEventListener('click', () => { $('#manual').hidden = true; });
+  function doCopy(kind, p) {
+    copy(ficha(p), '¡FICHA COPIADA! PÉGALA EN TU INVENTARIO');
+  }
+
+  /* ---------- Filtros, orden y vista ---------- */
+  let q = '', sortKey = 'nota', cat = '', view = 'cards';
+  const asc = { envio_dias: 1, coste: 1 };
+  const kinds = [...new Set(P.map((p) => p.categoria).filter(Boolean))];
+  function chips() {
+    const all = [['', 'TODOS', P.length]].concat(kinds.map((k) => [k, k, P.filter((p) => p.categoria === k).length]));
+    $('#chips').innerHTML = all.map(([v, l, n]) => `<button type="button" class="chip" data-cat="${esc(v)}" aria-pressed="${v === cat}">${esc(l)}<small>${n}</small></button>`).join('');
+  }
+  function list() {
+    const t = q.trim().toLowerCase();
+    return P.filter((p) => (!cat || p.categoria === cat) && (!t || [p.nombre, p.titulo, p.categoria, p.problema].join(' ').toLowerCase().includes(t)))
+      .sort((a, b) => (asc[sortKey] ? (+a[sortKey] || 0) - (+b[sortKey] || 0) : (+b[sortKey] || 0) - (+a[sortKey] || 0)));
+  }
+  const card = (p) => `<article class="card" tabindex="0" data-i="${p.i}" aria-label="${esc(p.nombre)}">
+    <div class="ph"><img src="${esc(img(p))}" alt="" loading="lazy"><span class="rank">#${p.rank}</span><span class="score ${sCls(p.nota)}">${Math.round(p.nota)}<small>NOTA</small></span></div>
+    <div class="body">
+      <p class="ccat">${esc(p.categoria || '')}</p>
+      <h2 class="name">${esc(p.nombre)}</h2>
+      ${p.problema ? `<p class="prob">${esc(p.problema)}</p>` : ''}
+      <div class="nums">
+        <div class="n"><span>COSTE</span><b>${usd(p.coste)}</b><small>+${usd(p.envio)} envío</small></div>
+        <div class="n n--gold"><span>VENTA</span><b>${usd(p.venta)}</b><small>×${num(p.mult, 1)}</small></div>
+        <div class="n n--green"><span>BENEFICIO</span><b>${usd(p.beneficio)}</b><small>por venta</small></div>
+      </div>
+      <div class="tags"><span>${miles(p.pedidos || 0)} PEDIDOS</span><span>${meter(p)}</span><span>${p.envio_dias == null ? '—' : esc(p.envio_dias) + ' D'}</span></div>
+      <div class="btns"><button class="btn" type="button" data-copy="ficha">COPIAR FICHA</button></div>
+    </div>
+  </article>`;
+  const COLS = [['rank', '#'], ['nombre', 'PRODUCTO'], ['categoria', 'TIPO'], ['coste', 'COSTE'], ['venta', 'VENTA'], ['mult', '×'], ['beneficio', 'BENEFICIO'], ['pedidos', 'PEDIDOS'], ['competidores', 'COMPET.'], ['envio_dias', 'ENVÍO'], ['nota', 'NOTA'], ['', '']];
+  $('#thead').innerHTML = COLS.map(([k, l]) => `<th data-k="${k}">${l}</th>`).join('');
+  const row = (p) => `<tr data-i="${p.i}">
+    <td class="num" style="color:var(--gold)">#${p.rank}</td>
+    <td><div class="tprod"><img src="${esc(img(p))}" alt="" loading="lazy"><b>${esc(p.nombre)}</b></div></td>
+    <td style="color:var(--claude)">${esc(p.categoria || '')}</td>
+    <td class="num">${usd(p.coste)}</td><td class="num" style="color:var(--gold)">${usd(p.venta)}</td><td class="num">×${num(p.mult, 1)}</td>
+    <td class="num" style="color:var(--green)">${usd(p.beneficio)}</td><td class="num">${miles(p.pedidos || 0)}</td><td>${meter(p)}</td>
+    <td class="num">${p.envio_dias == null ? '—' : esc(p.envio_dias) + ' d'}</td><td class="num"><span class="score ${sCls(p.nota)}" style="position:static;display:inline-block;min-width:40px;font-size:20px">${Math.round(p.nota)}</span></td>
+    <td><button class="btn tbtn" type="button" data-copy="ficha">FICHA</button></td></tr>`;
+  function render() {
+    const L = list();
+    $('#count').textContent = `${L.length} ${L.length === 1 ? 'PRODUCTO' : 'PRODUCTOS'}`;
+    $('#grid').hidden = view !== 'cards';
+    $('#tablewrap').hidden = view !== 'table';
+    if (view === 'cards') $('#grid').innerHTML = L.map(card).join('') || '<p class="empty">Nada con ese filtro.</p>';
+    else $('#tbody').innerHTML = L.map(row).join('');
+  }
+  $('#q').addEventListener('input', (e) => { q = e.target.value; render(); });
+  $('#sort').addEventListener('change', (e) => { sortKey = e.target.value; render(); });
+  $('#v-cards').addEventListener('click', () => { view = 'cards'; $('#v-cards').setAttribute('aria-pressed', 'true'); $('#v-table').setAttribute('aria-pressed', 'false'); render(); });
+  $('#v-table').addEventListener('click', () => { view = 'table'; $('#v-table').setAttribute('aria-pressed', 'true'); $('#v-cards').setAttribute('aria-pressed', 'false'); render(); });
+  $('#chips').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; chips(); render(); });
+  $('#thead').addEventListener('click', (e) => { const th = e.target.closest('th[data-k]'); if (!th || !th.dataset.k || th.dataset.k === 'nombre' || th.dataset.k === 'categoria') return; sortKey = th.dataset.k === 'rank' ? 'nota' : th.dataset.k; render(); });
+  function onPick(e) {
+    const b = e.target.closest('[data-copy]');
+    const host = e.target.closest('[data-i]');
+    if (!host) return;
+    const p = P.find((x) => x.i === +host.dataset.i);
+    if (b) { e.stopPropagation(); doCopy(b.dataset.copy, p); return; }
+    open(p);
+  }
+  $('#grid').addEventListener('click', onPick);
+  $('#tbody').addEventListener('click', onPick);
+  $('#grid').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); open(P.find((x) => x.i === +e.target.dataset.i)); } });
+
+  /* ---------- Ficha ampliada ---------- */
+  let cur = null, gi = 0;
+  const BARS = [['margen', 'MARGEN'], ['ventas', 'VENTAS'], ['competencia', 'POCA COMPETENCIA'], ['envio', 'ENVÍO RÁPIDO'], ['valor', 'VALOR PERCIBIDO']];
+  const bar = (v) => { let h = ''; for (let k = 0; k < 10; k++) h += `<i style="${k < Math.round(v / 10) ? 'background:' + (v >= 80 ? 'var(--green)' : v >= 60 ? 'var(--gold)' : 'var(--claude)') : ''}"></i>`; return h; };
+  function setImg(k) {
+    if (!cur || !cur.imgs.length) return;
+    gi = (k + cur.imgs.length) % cur.imgs.length;
+    $('#m-img').src = cur.imgs[gi];
+    document.querySelectorAll('.thumbs img').forEach((t, j) => t.classList.toggle('on', j === gi));
+  }
+  function open(p) {
+    if (!p) return;
+    cur = p; gi = 0;
+    $('#modal').innerHTML = `
+      <button class="x" type="button" data-x aria-label="Cerrar">×</button>
+      <div class="gal">
+        <div class="main"><img id="m-img" src="${esc(img(p))}" alt="${esc(p.nombre)}">${p.imgs.length > 1 ? '<button class="nav nav--p" type="button" data-g="-1" aria-label="Foto anterior">◀</button><button class="nav nav--n" type="button" data-g="1" aria-label="Foto siguiente">▶</button>' : ''}</div>
+        ${p.imgs.length > 1 ? `<div class="thumbs">${p.imgs.map((u, j) => `<img src="${esc(u)}" alt="" data-t="${j}" class="${j ? '' : 'on'}">`).join('')}</div>` : ''}
+      </div>
+      <div class="info">
+        <div class="mtop"><span class="rank" style="position:static">#${p.rank}</span><span class="score ${sCls(p.nota)}">${Math.round(p.nota)}<small>NOTA</small></span><p class="ccat">${esc(p.categoria || '')}</p></div>
+        <h2 class="mname">${esc(p.nombre)}</h2>
+        ${p.problema ? `<p class="prob">${esc(p.problema)}</p>` : ''}
+        <div class="mtitle"><p><span>TÍTULO ORIGINAL</span>${esc(p.titulo)}</p></div>
+        <div class="mgrid">
+          <div class="n"><span>COSTE</span><b>${usd(p.coste)}</b><small>+${usd(p.envio)} envío</small></div>
+          <div class="n n--gold"><span>VENTA</span><b>${usd(p.venta)}</b><small>×${num(p.mult, 1)}</small></div>
+          <div class="n n--green"><span>BENEFICIO</span><b>${usd(p.beneficio)}</b><small>por venta</small></div>
+          <div class="n"><span>PEDIDOS</span><b>${miles(p.pedidos || 0)}</b><small>${meter(p)}</small></div>
+          <div class="n"><span>ENVÍO</span><b>${p.envio_dias == null ? '—' : esc(p.envio_dias) + ' D'}</b><small>desde ${esc(p.almacen || '—')}${envioA ? ' · a ' + esc(envioA) : ''}</small></div>
+          <div class="n"><span>COMPETENCIA</span><b>${p.competidores == null ? '—' : miles(p.competidores)}</b><small>${p.competidores == null ? 'sin datos' : p.competidores === 0 ? 'nadie lo vende aún' : p.competidores === 1 ? 'tienda lo vende' : 'tiendas lo venden'}</small></div>
+        </div>
+        <div class="bars">${BARS.map(([k, l]) => `<div class="barr"><span>${l}</span><div class="track">${bar(p.s[k])}</div><b>${p.s[k]}</b></div>`).join('')}</div>
+        <div class="mbtns"><button class="btn btn--big" type="button" data-copy="ficha">COPIAR FICHA</button>${p.enlace ? `<a class="btn btn--ghost btn--big" href="${esc(p.enlace)}" target="_blank" rel="noopener">VER EN EL PROVEEDOR ↗</a>` : ''}</div>
+        <p class="hint">La ficha lleva todo lo que te pide tu inventario: pégala en la web del juego, misión 2.4.</p>
+      </div>`;
+    $('#ovl').hidden = false;
+    $('#modal').scrollTop = 0;
+    $('[data-x]', $('#modal')).focus();
+  }
+  function close() { $('#ovl').hidden = true; cur = null; }
+  $('#ovl').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget || e.target.closest('[data-x]')) { close(); return; }
+    const g = e.target.closest('[data-g]'); if (g) { setImg(gi + +g.dataset.g); return; }
+    const t = e.target.closest('[data-t]'); if (t) { setImg(+t.dataset.t); return; }
+    const b = e.target.closest('[data-copy]'); if (b && cur) doCopy(b.dataset.copy, cur);
+  });
+  document.addEventListener('keydown', (e) => {
+    if ($('#ovl').hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') setImg(gi + 1);
+    if (e.key === 'ArrowLeft') setImg(gi - 1);
+  });
+
+  $('#foot').innerHTML = `<b>Nota (0-100)</b> = 24 % margen · 24 % ventas · 20 % poca competencia · 14 % envío rápido · 18 % valor percibido.
+    Margen = venta / coste. ${D.analizados ? `Se analizaron <b>${miles(D.analizados)}</b> productos del proveedor` : 'Productos del proveedor'}${cats.length ? ` en ${esc(cats.join(', '))}` : ''}${D.fecha ? `, a ${esc(D.fecha)}` : ''}.${envioA ? ` El envío es a ${esc(envioA)}, la región de tu cuenta del proveedor.` : ''}
+    <br><b>Cómo se usa:</b> pulsa <b>COPIAR FICHA</b> en el producto que te guste y pégala en tu inventario, en la web del juego
+    (<a href="https://recursos.skilio.com/dropshipping-videojuego/#inventario" target="_blank" rel="noopener">misión 2.4</a>). Así la importación usa los datos exactos del proveedor.`;
+  chips();
+  render();
+  /* #p=3 abre la ficha del puesto 3 */
+  const m = /p=(\d+)/.exec(location.hash);
+  if (m) open(P.find((p) => p.rank === +m[1]));
+})();
+</script>
+</body>
+</html>
