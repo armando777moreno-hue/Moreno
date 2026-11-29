@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#0b0907;font-family:'Cormorant Garamond',serif;color:#f3e6c4;overflow:hidden;position:relative}
+.photo{position:absolute;inset:0 0 auto 0;height:1150px;background:url(foto.png) center 18%/cover}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,9,7,.85) 0%,rgba(11,9,7,0) 18%,rgba(11,9,7,0) 55%,#0b0907 100%)}
+.frame{position:absolute;inset:34px;border:2px solid #c9a24a;outline:1px solid #8a6d2c;outline-offset:10px}
+.top{text-shadow:0 2px 8px #000;position:absolute;top:90px;width:100%;text-align:center;font-family:Cinzel;letter-spacing:12px;font-size:30px;color:#e8cf8a}
+.gold{background:linear-gradient(180deg,#fff3c4 0%,#e6c068 35%,#a97c22 60%,#f6dc8e 85%,#b98b2c 100%);-webkit-background-clip:text;color:transparent}
+.content{position:absolute;top:960px;width:100%;text-align:center}
+.fifty{font-family:Cinzel;font-weight:700;font-size:260px;line-height:1;filter:drop-shadow(0 6px 18px rgba(0,0,0,.8))}
+.script{font-family:'Great Vibes';font-size:110px;margin-top:-30px}
+.sub{font-family:Cinzel;font-size:30px;letter-spacing:8px;margin-top:25px}
+.line{width:420px;height:1px;background:linear-gradient(90deg,transparent,#c9a24a,transparent);margin:26px auto}
+.det{font-size:40px;line-height:1.55}.det b{font-family:Cinzel;font-weight:400;letter-spacing:5px;font-size:28px;color:#c9a24a;display:block;margin-top:8px}
+.foot{font-style:italic;font-size:34px;color:#e8cf8a}
+.spark{position:absolute;border-radius:50%;background:radial-gradient(#fff6d0,rgba(230,190,90,0))}
+</style></head><body>
+<div class="photo"></div><div class="frame"></div>
+<div class="top gold">✦ UNA NOCHE DE GALA ✦</div>
+<div id="s"></div>
+<div class="content">
+ <div class="fifty gold">50</div>
+ <div class="script gold">Celebremos juntos</div>
+ <div class="sub">CINCO DÉCADAS DE VIDA, AMOR Y BRILLO</div>
+ <div class="line"></div>
+ <div class="det"><b>FECHA</b>Sábado · __ de ______ · 8:00 PM<b>LUGAR</b>Salón ____________</div>
+ <div class="line"></div>
+ <div class="foot">Etiqueta rigurosa · Black Tie &nbsp;·&nbsp; Confirmar asistencia</div>
+</div>
+<script>for(let i=0;i<70;i++){const d=document.createElement('div');d.className='spark';const z=4+Math.random()*16;Object.assign(d.style,{width:z+'px',height:z+'px',left:Math.random()*1080+'px',top:(950+Math.random()*900)+'px',opacity:.3+Math.random()*.7});document.body.appendChild(d)}</script>
+</body></html>
