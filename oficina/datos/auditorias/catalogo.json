@@ -1,14 +1,39 @@
 {
   "tienda": "MORENO.co",
-  "fecha": "2026-12-02T11:45:10.072Z",
-  "total": 18,
-  "listos": 18,
+  "fecha": "2026-12-02T12:02:17.989Z",
+  "total": 11,
+  "listos": 11,
   "cuenta": {
     "grave": 0,
-    "medio": 31,
+    "medio": 6,
     "leve": 0
   },
   "listosParaAnunciar": [
+    {
+      "titulo": "Limpiador de ranuras 2 en 1 — para las guías de ventanas y puertas correderas",
+      "handle": "2-in-1-groove-cleaning-tool-window-frame-door-groove-cleaning-brush-sliding-door-track-cleaning-tools-hand-held-crevice-cleaner",
+      "precio": 16.95
+    },
+    {
+      "titulo": "Pulverizador manual a presión (2 uds) — boquilla regulable de chorro a niebla",
+      "handle": "2pcs-plastic-handheld-sprayer-high-pressure-air-pump-manual-sprayer-with-adjustable-nozzle-for-lawn-garden",
+      "precio": 24.95
+    },
+    {
+      "titulo": "Guantes de jardinería con garras — cavas con las manos, sin paleta",
+      "handle": "horticultural-gloves-with-claws-digging-gloves-garden-vegetable-flower-garden-planting-stab-resistant-protective-latex-gloves",
+      "precio": 14.95
+    },
+    {
+      "titulo": "Piedras pómez para el inodoro (2 uds) — para el cerco que no se va frotando",
+      "handle": "2pcs-pumice-stones-water-cleaning-pumice-scouring-pad-cleaner-stain-removal-for-home-toilet-bowl-cleaning-accessories",
+      "precio": 16.95
+    },
+    {
+      "titulo": "Atador de plantas con cortador — alambre forrado para guiar y tutorar",
+      "handle": "garden-plants-strapping-iron-wire-garden-plant-tie-with-cutter-plant-flower-vine-climbing-support-cable-string-garden-wrap-tool",
+      "precio": 19.95
+    },
     {
       "titulo": "Pinza Recogedora Telescópica Plegable Con Clip Giratorio 360°",
       "handle": "pinza-recogedora-telescopica-plegable-con-clip-giratorio-360",
@@ -18,66 +43,6 @@
       "titulo": "Tarjeta localizadora para la cartera — fina como dos tarjetas de crédito",
       "handle": "wallet-tracker-card",
       "precio": 49.95
-    },
-    {
-      "titulo": "Lacoste — Polo L.12.12 de piqué, ajuste clásico",
-      "handle": "lacoste-mens-l-12-12-classic-fit-short-sleeve-pique-polo-shirt",
-      "precio": 59.99
-    },
-    {
-      "titulo": "TOD'S — Mocasines penny de piel, negro",
-      "handle": "tods-mens-leather-penny-loafers",
-      "precio": 659
-    },
-    {
-      "titulo": "Wessi — Mocasines penny de piel, marrón taba",
-      "handle": "classic-brown-leather-penny-loafers-wessi",
-      "precio": 128.18
-    },
-    {
-      "titulo": "Devereux — Polo High Noon, Clay",
-      "handle": "high-noon-polo-clay",
-      "precio": 74
-    },
-    {
-      "titulo": "Pulsera de ojos y cruces con circonitas",
-      "handle": "hip-hop-zirconia-eye-cross-bracelet",
-      "precio": 29.95
-    },
-    {
-      "titulo": "Pulsera de 9 mm de diseño cuadrado con circonitas",
-      "handle": "hip-hop-9mm-square-rock-candy-zircon-bracelet",
-      "precio": 29.95
-    },
-    {
-      "titulo": "Anillo de búho con circonitas",
-      "handle": "hip-hop-creative-owl-zircon-encrusted-ring",
-      "precio": 19.95
-    },
-    {
-      "titulo": "Collar de espinas con ojos rojos y piedras engastadas",
-      "handle": "collar-espinas-ojos-rojos",
-      "precio": 59.95
-    },
-    {
-      "titulo": "Ivy + Cloth — Sudadera Oversized Corded Crew, azul marino",
-      "handle": "navy-oversized-corded-crew",
-      "precio": 55
-    },
-    {
-      "titulo": "LOOPBACK APPAREL — Pantalón deportivo Baggy Sweatpant, gris cálido (Warm Grey)",
-      "handle": "baggy-sweatpant-warm-grey",
-      "precio": 45
-    },
-    {
-      "titulo": "Jersey de cuello alto de punto",
-      "handle": "jersey-cuello-alto-punto",
-      "precio": 94.99
-    },
-    {
-      "titulo": "Sudadera con capucha de lavado ácido",
-      "handle": "adenorah-mens-hoodies-pullover-womens-oversized-y2k-fall-acid-wash-plain-cotton-heavyweight-hoodie-vintage-aesthetic-hooded-sweatshirt-green-large",
-      "precio": 94.25
     },
     {
       "titulo": "Lienzo — Acid Wash Oversized Tee",
@@ -101,6 +66,67 @@
     }
   ],
   "fichas": [
+    {
+      "titulo": "Limpiador de ranuras 2 en 1 — para las guías de ventanas y puertas correderas",
+      "handle": "2-in-1-groove-cleaning-tool-window-frame-door-groove-cleaning-brush-sliding-door-track-cleaning-tools-hand-held-crevice-cleaner",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/2-in-1-groove-cleaning-tool-window-frame-door-groove-cleaning-brush-sliding-door-track-cleaning-tools-hand-held-crevice-cleaner",
+      "precio": 16.95,
+      "fotos": 9,
+      "palabras": 116,
+      "variantes": 3,
+      "comprables": 3,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (116 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        }
+      ]
+    },
+    {
+      "titulo": "Pulverizador manual a presión (2 uds) — boquilla regulable de chorro a niebla",
+      "handle": "2pcs-plastic-handheld-sprayer-high-pressure-air-pump-manual-sprayer-with-adjustable-nozzle-for-lawn-garden",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/2pcs-plastic-handheld-sprayer-high-pressure-air-pump-manual-sprayer-with-adjustable-nozzle-for-lawn-garden",
+      "precio": 24.95,
+      "fotos": 9,
+      "palabras": 138,
+      "variantes": 1,
+      "comprables": 1,
+      "fallos": []
+    },
+    {
+      "titulo": "Guantes de jardinería con garras — cavas con las manos, sin paleta",
+      "handle": "horticultural-gloves-with-claws-digging-gloves-garden-vegetable-flower-garden-planting-stab-resistant-protective-latex-gloves",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/horticultural-gloves-with-claws-digging-gloves-garden-vegetable-flower-garden-planting-stab-resistant-protective-latex-gloves",
+      "precio": 14.95,
+      "fotos": 9,
+      "palabras": 136,
+      "variantes": 3,
+      "comprables": 3,
+      "fallos": []
+    },
+    {
+      "titulo": "Piedras pómez para el inodoro (2 uds) — para el cerco que no se va frotando",
+      "handle": "2pcs-pumice-stones-water-cleaning-pumice-scouring-pad-cleaner-stain-removal-for-home-toilet-bowl-cleaning-accessories",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/2pcs-pumice-stones-water-cleaning-pumice-scouring-pad-cleaner-stain-removal-for-home-toilet-bowl-cleaning-accessories",
+      "precio": 16.95,
+      "fotos": 6,
+      "palabras": 143,
+      "variantes": 1,
+      "comprables": 1,
+      "fallos": []
+    },
+    {
+      "titulo": "Atador de plantas con cortador — alambre forrado para guiar y tutorar",
+      "handle": "garden-plants-strapping-iron-wire-garden-plant-tie-with-cutter-plant-flower-vine-climbing-support-cable-string-garden-wrap-tool",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/garden-plants-strapping-iron-wire-garden-plant-tie-with-cutter-plant-flower-vine-climbing-support-cable-string-garden-wrap-tool",
+      "precio": 19.95,
+      "fotos": 9,
+      "palabras": 130,
+      "variantes": 3,
+      "comprables": 3,
+      "fallos": []
+    },
     {
       "titulo": "Pinza Recogedora Telescópica Plegable Con Clip Giratorio 360°",
       "handle": "pinza-recogedora-telescopica-plegable-con-clip-giratorio-360",
@@ -126,280 +152,6 @@
           "gravedad": "medio",
           "titulo": "Solo 1 foto(s)",
           "arreglo": "Sube 4-6: producto en uso, detalle, escala y tabla de medidas."
-        }
-      ]
-    },
-    {
-      "titulo": "Lacoste — Polo L.12.12 de piqué, ajuste clásico",
-      "handle": "lacoste-mens-l-12-12-classic-fit-short-sleeve-pique-polo-shirt",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/lacoste-mens-l-12-12-classic-fit-short-sleeve-pique-polo-shirt",
-      "precio": 59.99,
-      "fotos": 4,
-      "palabras": 101,
-      "variantes": 10,
-      "comprables": 5,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (101 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "TOD'S — Mocasines penny de piel, negro",
-      "handle": "tods-mens-leather-penny-loafers",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/tods-mens-leather-penny-loafers",
-      "precio": 659,
-      "fotos": 5,
-      "palabras": 61,
-      "variantes": 8,
-      "comprables": 8,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (61 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Wessi — Mocasines penny de piel, marrón taba",
-      "handle": "classic-brown-leather-penny-loafers-wessi",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/classic-brown-leather-penny-loafers-wessi",
-      "precio": 128.18,
-      "fotos": 5,
-      "palabras": 70,
-      "variantes": 5,
-      "comprables": 5,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (70 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Devereux — Polo High Noon, Clay",
-      "handle": "high-noon-polo-clay",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/high-noon-polo-clay",
-      "precio": 74,
-      "fotos": 8,
-      "palabras": 76,
-      "variantes": 5,
-      "comprables": 4,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (76 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Pulsera de ojos y cruces con circonitas",
-      "handle": "hip-hop-zirconia-eye-cross-bracelet",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/hip-hop-zirconia-eye-cross-bracelet",
-      "precio": 29.95,
-      "fotos": 10,
-      "palabras": 58,
-      "variantes": 4,
-      "comprables": 4,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (58 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Pulsera de 9 mm de diseño cuadrado con circonitas",
-      "handle": "hip-hop-9mm-square-rock-candy-zircon-bracelet",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/hip-hop-9mm-square-rock-candy-zircon-bracelet",
-      "precio": 29.95,
-      "fotos": 9,
-      "palabras": 66,
-      "variantes": 6,
-      "comprables": 6,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (66 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Anillo de búho con circonitas",
-      "handle": "hip-hop-creative-owl-zircon-encrusted-ring",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/hip-hop-creative-owl-zircon-encrusted-ring",
-      "precio": 19.95,
-      "fotos": 14,
-      "palabras": 62,
-      "variantes": 10,
-      "comprables": 10,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (62 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Collar de espinas con ojos rojos y piedras engastadas",
-      "handle": "collar-espinas-ojos-rojos",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/collar-espinas-ojos-rojos",
-      "precio": 59.95,
-      "fotos": 8,
-      "palabras": 73,
-      "variantes": 3,
-      "comprables": 3,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (73 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Ivy + Cloth — Sudadera Oversized Corded Crew, azul marino",
-      "handle": "navy-oversized-corded-crew",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/navy-oversized-corded-crew",
-      "precio": 55,
-      "fotos": 3,
-      "palabras": 112,
-      "variantes": 4,
-      "comprables": 4,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (112 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "LOOPBACK APPAREL — Pantalón deportivo Baggy Sweatpant, gris cálido (Warm Grey)",
-      "handle": "baggy-sweatpant-warm-grey",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/baggy-sweatpant-warm-grey",
-      "precio": 45,
-      "fotos": 6,
-      "palabras": 57,
-      "variantes": 5,
-      "comprables": 2,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Solo 2 de 5 opciones disponibles",
-          "arreglo": "Quita las opciones agotadas de la ficha para que no choque el cliente."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (57 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Jersey de cuello alto de punto",
-      "handle": "jersey-cuello-alto-punto",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/jersey-cuello-alto-punto",
-      "precio": 94.99,
-      "fotos": 8,
-      "palabras": 42,
-      "variantes": 36,
-      "comprables": 36,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (42 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Sudadera con capucha de lavado ácido",
-      "handle": "adenorah-mens-hoodies-pullover-womens-oversized-y2k-fall-acid-wash-plain-cotton-heavyweight-hoodie-vintage-aesthetic-hooded-sweatshirt-green-large",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/adenorah-mens-hoodies-pullover-womens-oversized-y2k-fall-acid-wash-plain-cotton-heavyweight-hoodie-vintage-aesthetic-hooded-sweatshirt-green-large",
-      "precio": 94.25,
-      "fotos": 1,
-      "palabras": 28,
-      "variantes": 1,
-      "comprables": 1,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Solo 1 foto(s)",
-          "arreglo": "Sube 4-6: producto en uso, detalle, escala y tabla de medidas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (28 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
         }
       ]
     },
