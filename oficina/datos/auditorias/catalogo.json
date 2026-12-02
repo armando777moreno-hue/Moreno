@@ -1,11 +1,11 @@
 {
   "tienda": "MORENO.co",
-  "fecha": "2026-12-02T10:57:25.762Z",
-  "total": 23,
+  "fecha": "2026-12-02T11:31:47.119Z",
+  "total": 19,
   "listos": 17,
   "cuenta": {
-    "grave": 7,
-    "medio": 41,
+    "grave": 2,
+    "medio": 33,
     "leve": 1
   },
   "listosParaAnunciar": [
@@ -152,60 +152,6 @@
       ]
     },
     {
-      "titulo": "Cole Haan — Mocasín American Classics Pinch Penny, British Tan/Scotch",
-      "handle": "c38740-mens-cole-haan-american-classics-pinch-penny-loafer",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/c38740-mens-cole-haan-american-classics-pinch-penny-loafer",
-      "precio": 79.99,
-      "fotos": 9,
-      "palabras": 60,
-      "variantes": 2,
-      "comprables": 0,
-      "fallos": [
-        {
-          "gravedad": "grave",
-          "titulo": "No se puede comprar: ninguna talla/color disponible",
-          "arreglo": "Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (60 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Cole Haan — Mocasín American Classics Pinch Penny, Dark Chocolate/Oat/Mesquite",
-      "handle": "c37771-mens-cole-haan-american-classics-pinch-penny-loafer",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/c37771-mens-cole-haan-american-classics-pinch-penny-loafer",
-      "precio": 79.99,
-      "fotos": 9,
-      "palabras": 62,
-      "variantes": 4,
-      "comprables": 0,
-      "fallos": [
-        {
-          "gravedad": "grave",
-          "titulo": "No se puede comprar: ninguna talla/color disponible",
-          "arreglo": "Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (62 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
       "titulo": "TOD'S — Mocasines penny de piel, negro",
       "handle": "tods-mens-leather-penny-loafers",
       "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/tods-mens-leather-penny-loafers",
@@ -218,33 +164,6 @@
         {
           "gravedad": "medio",
           "titulo": "Descripción corta (61 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "C&E Fashions — Mocasines penny C Collection de piel de becerro, marrón",
-      "handle": "c-collection-calfskin-penny-loafer-brown",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/c-collection-calfskin-penny-loafer-brown",
-      "precio": 289,
-      "fotos": 3,
-      "palabras": 80,
-      "variantes": 13,
-      "comprables": 0,
-      "fallos": [
-        {
-          "gravedad": "grave",
-          "titulo": "No se puede comprar: ninguna talla/color disponible",
-          "arreglo": "Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (80 palabras)",
           "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
         },
         {
@@ -426,38 +345,6 @@
         {
           "gravedad": "medio",
           "titulo": "Descripción corta (57 palabras)",
-          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Sigue puesta la descripción del proveedor",
-          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "Jersey oversize de cuello alto",
-      "handle": "jersey-oversize-cuello-alto",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/jersey-oversize-cuello-alto",
-      "precio": 44.99,
-      "fotos": 6,
-      "palabras": 38,
-      "variantes": 8,
-      "comprables": 0,
-      "fallos": [
-        {
-          "gravedad": "grave",
-          "titulo": "No se puede comprar: ninguna talla/color disponible",
-          "arreglo": "Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado."
-        },
-        {
-          "gravedad": "grave",
-          "titulo": "Precio tachado imposible: antes 0.99 $ y ahora 46.99 $",
-          "arreglo": "Quita el precio comparativo o ponlo por encima del precio real. Así parece una estafa."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Descripción corta (38 palabras)",
           "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
         },
         {

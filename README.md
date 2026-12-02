@@ -66,6 +66,16 @@ export META_ACCESS_TOKEN="EAAG..."
 **Para el radar**: nada. Pero Meta bloquea las IP de servidores, así que ese
 comando tiene que correr en tu ordenador, no en una sesión en la nube.
 
+## Las páginas legales
+
+Están publicadas en la tienda como páginas: `/pages/devoluciones`, `/pages/envios`
+y `/pages/terminos`. El texto de cada una está también en `oficina/legales/`.
+
+Su sitio definitivo es **Ajustes → Políticas** del panel de Shopify, que es de donde
+Shopify saca los enlaces del proceso de pago. El conector no tiene permiso para
+escribir ahí, así que eso se pega a mano una vez: abres el archivo de
+`oficina/legales/`, copias y pegas. Cuando lo hagas, puedes borrar las páginas.
+
 ## Dos reglas de la casa
 
 1. **Nada se activa solo.** Las campañas nacen en pausa. Activar y gastar lo haces
@@ -78,6 +88,7 @@ comando tiene que correr en tu ordenador, no en una sesión en la nube.
 ```
 oficina/
 ├── config.json               la tienda, los límites y las claves de Meta
+├── legales/                  los textos de devoluciones, envíos y términos
 ├── scripts/                  los trabajadores que miden
 └── datos/
     ├── auditorias/           informes y capturas

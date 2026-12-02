@@ -1,11 +1,11 @@
 {
   "tienda": "MORENO.co",
   "dominio": "autods-user-store-52230-g0uyjwy5.myshopify.com",
-  "fecha": "2026-12-02T10:55:47.332Z",
-  "nota": 0,
+  "fecha": "2026-12-02T11:31:42.401Z",
+  "nota": 57,
   "cuenta": {
-    "grave": 5,
-    "medio": 6,
+    "grave": 0,
+    "medio": 8,
     "leve": 3
   },
   "paginas": [
@@ -15,13 +15,13 @@
       "esProducto": false,
       "estado": 200,
       "error": null,
-      "segundosHastaLoad": 2.72,
-      "ttfb": 0.25,
-      "dom": 1.98,
-      "fcp": 0.79,
+      "segundosHastaLoad": 2.51,
+      "ttfb": 0.26,
+      "dom": 2.04,
+      "fcp": 0.88,
       "lcp": null,
-      "pesoMb": 1.79,
-      "pesoImagenesMb": 0.24,
+      "pesoMb": 1.82,
+      "pesoImagenesMb": 0.28,
       "numImagenes": 15,
       "imagenMasPesada": {
         "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/FA26_1010_CLAY-SKULL_07.jpg",
@@ -34,14 +34,14 @@
       "botonSinScroll": null,
       "botonPixelesAbajo": null,
       "precioSinScroll": false,
-      "agotado": true,
+      "agotado": false,
       "numFotosProducto": 10,
       "desbordeHorizontal": false,
       "anchoDocumento": 390,
       "tieneViewport": true,
       "tieneResenas": false,
-      "palabras": 190,
-      "captura": "datos/auditorias/2026-12-02T10-55-20_.png",
+      "palabras": 176,
+      "captura": "datos/auditorias/2026-12-02T11-31-00_.png",
       "avisos": []
     },
     {
@@ -50,13 +50,13 @@
       "esProducto": true,
       "estado": 200,
       "error": null,
-      "segundosHastaLoad": 1.81,
+      "segundosHastaLoad": 3.02,
       "ttfb": 0.23,
-      "dom": 1.61,
-      "fcp": 0.66,
+      "dom": 2.41,
+      "fcp": 0.62,
       "lcp": null,
-      "pesoMb": 1.21,
-      "pesoImagenesMb": 0.85,
+      "pesoMb": 2.53,
+      "pesoImagenesMb": 0.86,
       "numImagenes": 14,
       "imagenMasPesada": {
         "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/O1CN01Ew8u0s1vqe2DmXF9p__2452566224-0-cib.jpg",
@@ -76,7 +76,7 @@
       "tieneViewport": true,
       "tieneResenas": false,
       "palabras": 144,
-      "captura": "datos/auditorias/2026-12-02T10-55-28_products_hip-hop-creative-owl-zircon-encrusted-ring.png",
+      "captura": "datos/auditorias/2026-12-02T11-31-11_products_hip-hop-creative-owl-zircon-encrusted-ring.png",
       "avisos": [
         {
           "gravedad": "medio",
@@ -95,72 +95,12 @@
           "titulo": "No se ven reseñas",
           "paraQuien": "montador-fichas",
           "arreglo": "Añade reseñas: sube mucho la conversión en frío."
-        }
-      ]
-    },
-    {
-      "ruta": "/products/c-collection-calfskin-penny-loafer-brown",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/c-collection-calfskin-penny-loafer-brown",
-      "esProducto": true,
-      "estado": 200,
-      "error": null,
-      "segundosHastaLoad": 0.9,
-      "ttfb": 0.31,
-      "dom": 0.73,
-      "fcp": 0.46,
-      "lcp": null,
-      "pesoMb": 0.33,
-      "pesoImagenesMb": 0.11,
-      "numImagenes": 3,
-      "imagenMasPesada": {
-        "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/014-1160-Brown-2.jpg",
-        "kb": 47
-      },
-      "botonExiste": true,
-      "botonTexto": "Sold out",
-      "botonDesactivado": true,
-      "botonOculto": false,
-      "botonSinScroll": false,
-      "botonPixelesAbajo": 243,
-      "precioSinScroll": false,
-      "agotado": true,
-      "numFotosProducto": 26,
-      "desbordeHorizontal": false,
-      "anchoDocumento": 390,
-      "tieneViewport": true,
-      "tieneResenas": false,
-      "palabras": 149,
-      "captura": "datos/auditorias/2026-12-02T10-55-35_products_c-collection-calfskin-penny-loafer-brown.png",
-      "avisos": [
-        {
-          "gravedad": "grave",
-          "titulo": "El botón de comprar está desactivado",
-          "paraQuien": "montador-fichas",
-          "arreglo": "Suele ser inventario 0: repón stock o marca \"seguir vendiendo sin existencias\"."
-        },
-        {
-          "gravedad": "grave",
-          "titulo": "La página dice \"agotado\"",
-          "paraQuien": "montador-fichas",
-          "arreglo": "Producto activo sin stock: pausa el producto o repón inventario antes de gastar en anuncios."
         },
         {
           "gravedad": "medio",
-          "titulo": "Hay que bajar 243px en móvil para ver el botón",
+          "titulo": "La página tarda 3.02s (límite 3s)",
           "paraQuien": "montador-fichas",
-          "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "El precio no se ve sin bajar en móvil",
-          "paraQuien": "montador-fichas",
-          "arreglo": "Coloca el precio junto al título, arriba."
-        },
-        {
-          "gravedad": "leve",
-          "titulo": "No se ven reseñas",
-          "paraQuien": "montador-fichas",
-          "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+          "arreglo": "Comprime las fotos y quita apps que no uses."
         }
       ]
     },
@@ -170,12 +110,12 @@
       "esProducto": true,
       "estado": 200,
       "error": null,
-      "segundosHastaLoad": 1.98,
-      "ttfb": 0.63,
-      "dom": 0.95,
-      "fcp": 0.86,
+      "segundosHastaLoad": 3.36,
+      "ttfb": 0.5,
+      "dom": 2.38,
+      "fcp": 1.07,
       "lcp": null,
-      "pesoMb": 0.33,
+      "pesoMb": 1.8,
       "pesoImagenesMb": 0.12,
       "numImagenes": 6,
       "imagenMasPesada": {
@@ -190,13 +130,13 @@
       "botonPixelesAbajo": 0,
       "precioSinScroll": false,
       "agotado": false,
-      "numFotosProducto": 37,
+      "numFotosProducto": 33,
       "desbordeHorizontal": false,
       "anchoDocumento": 390,
       "tieneViewport": true,
       "tieneResenas": false,
       "palabras": 83,
-      "captura": "datos/auditorias/2026-12-02T10-55-43_products_camiseta-algodon.png",
+      "captura": "datos/auditorias/2026-12-02T11-31-23_products_camiseta-algodon.png",
       "avisos": [
         {
           "gravedad": "medio",
@@ -215,6 +155,66 @@
           "titulo": "No se ven reseñas",
           "paraQuien": "montador-fichas",
           "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "La página tarda 3.36s (límite 3s)",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Comprime las fotos y quita apps que no uses."
+        }
+      ]
+    },
+    {
+      "ruta": "/products/collar-espinas-ojos-rojos",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/collar-espinas-ojos-rojos",
+      "esProducto": true,
+      "estado": 200,
+      "error": null,
+      "segundosHastaLoad": 2.74,
+      "ttfb": 0.23,
+      "dom": 2.23,
+      "fcp": 0.66,
+      "lcp": null,
+      "pesoMb": 2.08,
+      "pesoImagenesMb": 0.42,
+      "numImagenes": 9,
+      "imagenMasPesada": {
+        "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/O1CN011TYkUm1vqe0g0vpyG__2452566224-0-cib.jpg",
+        "kb": 98
+      },
+      "botonExiste": true,
+      "botonTexto": "Add to cart",
+      "botonDesactivado": false,
+      "botonOculto": false,
+      "botonSinScroll": false,
+      "botonPixelesAbajo": 250,
+      "precioSinScroll": false,
+      "agotado": false,
+      "numFotosProducto": 44,
+      "desbordeHorizontal": false,
+      "anchoDocumento": 390,
+      "tieneViewport": true,
+      "tieneResenas": false,
+      "palabras": 163,
+      "captura": "datos/auditorias/2026-12-02T11-31-35_products_collar-espinas-ojos-rojos.png",
+      "avisos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Hay que bajar 250px en móvil para ver el botón",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "El precio no se ve sin bajar en móvil",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Coloca el precio junto al título, arriba."
+        },
+        {
+          "gravedad": "leve",
+          "titulo": "No se ven reseñas",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Añade reseñas: sube mucho la conversión en frío."
         }
       ]
     }
@@ -223,30 +223,50 @@
     {
       "nombre": "Privacidad",
       "ruta": "/policies/privacy-policy",
+      "rutasProbadas": [
+        "/policies/privacy-policy",
+        "/pages/privacidad"
+      ],
       "estado": 200,
       "ok": true
     },
     {
       "nombre": "Devoluciones",
-      "ruta": "/policies/refund-policy",
-      "estado": 404,
-      "ok": false
+      "ruta": "/pages/devoluciones",
+      "rutasProbadas": [
+        "/policies/refund-policy",
+        "/pages/devoluciones"
+      ],
+      "estado": 200,
+      "ok": true
     },
     {
       "nombre": "Términos",
-      "ruta": "/policies/terms-of-service",
-      "estado": 404,
-      "ok": false
+      "ruta": "/pages/terminos",
+      "rutasProbadas": [
+        "/policies/terms-of-service",
+        "/pages/terminos"
+      ],
+      "estado": 200,
+      "ok": true
     },
     {
       "nombre": "Envíos",
-      "ruta": "/policies/shipping-policy",
-      "estado": 404,
-      "ok": false
+      "ruta": "/pages/envios",
+      "rutasProbadas": [
+        "/policies/shipping-policy",
+        "/pages/envios"
+      ],
+      "estado": 200,
+      "ok": true
     },
     {
       "nombre": "Contacto",
       "ruta": "/pages/contact",
+      "rutasProbadas": [
+        "/pages/contact",
+        "/pages/contacto"
+      ],
       "estado": 200,
       "ok": true
     }
@@ -271,34 +291,10 @@
       "arreglo": "Añade reseñas: sube mucho la conversión en frío."
     },
     {
-      "gravedad": "grave",
-      "titulo": "El botón de comprar está desactivado",
-      "paraQuien": "montador-fichas",
-      "arreglo": "Suele ser inventario 0: repón stock o marca \"seguir vendiendo sin existencias\"."
-    },
-    {
-      "gravedad": "grave",
-      "titulo": "La página dice \"agotado\"",
-      "paraQuien": "montador-fichas",
-      "arreglo": "Producto activo sin stock: pausa el producto o repón inventario antes de gastar en anuncios."
-    },
-    {
       "gravedad": "medio",
-      "titulo": "Hay que bajar 243px en móvil para ver el botón",
+      "titulo": "La página tarda 3.02s (límite 3s)",
       "paraQuien": "montador-fichas",
-      "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
-    },
-    {
-      "gravedad": "medio",
-      "titulo": "El precio no se ve sin bajar en móvil",
-      "paraQuien": "montador-fichas",
-      "arreglo": "Coloca el precio junto al título, arriba."
-    },
-    {
-      "gravedad": "leve",
-      "titulo": "No se ven reseñas",
-      "paraQuien": "montador-fichas",
-      "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+      "arreglo": "Comprime las fotos y quita apps que no uses."
     },
     {
       "gravedad": "medio",
@@ -319,22 +315,28 @@
       "arreglo": "Añade reseñas: sube mucho la conversión en frío."
     },
     {
-      "gravedad": "grave",
-      "titulo": "Falta la página de Devoluciones",
+      "gravedad": "medio",
+      "titulo": "La página tarda 3.36s (límite 3s)",
       "paraQuien": "montador-fichas",
-      "arreglo": "Créala en /policies/refund-policy. Meta rechaza cuentas publicitarias sin políticas visibles."
+      "arreglo": "Comprime las fotos y quita apps que no uses."
     },
     {
-      "gravedad": "grave",
-      "titulo": "Falta la página de Términos",
+      "gravedad": "medio",
+      "titulo": "Hay que bajar 250px en móvil para ver el botón",
       "paraQuien": "montador-fichas",
-      "arreglo": "Créala en /policies/terms-of-service. Meta rechaza cuentas publicitarias sin políticas visibles."
+      "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
     },
     {
-      "gravedad": "grave",
-      "titulo": "Falta la página de Envíos",
+      "gravedad": "medio",
+      "titulo": "El precio no se ve sin bajar en móvil",
       "paraQuien": "montador-fichas",
-      "arreglo": "Créala en /policies/shipping-policy. Meta rechaza cuentas publicitarias sin políticas visibles."
+      "arreglo": "Coloca el precio junto al título, arriba."
+    },
+    {
+      "gravedad": "leve",
+      "titulo": "No se ven reseñas",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Añade reseñas: sube mucho la conversión en frío."
     }
   ]
 }

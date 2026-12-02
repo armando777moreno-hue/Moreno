@@ -25,16 +25,19 @@ const SEL_BOTON = [
   'button.product-form__cart-submit',
 ];
 
+// Cada legal vale en su sitio oficial (Ajustes > Políticas) o como página
+// suelta de la tienda. Basta con que una de las rutas responda.
 const LEGALES = [
-  ['Privacidad', '/policies/privacy-policy'],
-  ['Devoluciones', '/policies/refund-policy'],
-  ['Términos', '/policies/terms-of-service'],
-  ['Envíos', '/policies/shipping-policy'],
-  ['Contacto', '/pages/contact'],
+  ['Privacidad',   ['/policies/privacy-policy', '/pages/privacidad']],
+  ['Devoluciones', ['/policies/refund-policy', '/pages/devoluciones']],
+  ['Términos',     ['/policies/terms-of-service', '/pages/terminos']],
+  ['Envíos',       ['/policies/shipping-policy', '/pages/envios']],
+  ['Contacto',     ['/pages/contact', '/pages/contacto']],
 ];
 
 /** Mide una página: tiempos, peso, botón de compra, precio y desbordes. */
-async function medirPagina(ctx, ruta, esProducto) {
+async function medirPagina(navegador, ruta, esProducto) {
+  const ctx = await navegador.newContext(opcionesDeMovil());
   const page = await ctx.newPage();
   let bytes = 0, bytesImagen = 0, imagenMasPesada = { url: '', kb: 0 }, numImagenes = 0;
 
@@ -54,7 +57,7 @@ async function medirPagina(ctx, ruta, esProducto) {
 
   const t0 = Date.now();
   let estado = null, error = null;
-  for (let intento = 1; intento <= 3; intento++) {
+  for (let intento = 1; intento <= 4; intento++) {
     try {
       const r = await page.goto(base + ruta, { waitUntil: 'load', timeout: 60000 });
       estado = r && r.status();
@@ -63,8 +66,8 @@ async function medirPagina(ctx, ruta, esProducto) {
     } catch (e) {
       error = e.message.split('\n')[0];
       const esDeRed = /TUNNEL|ERR_CONNECTION|ERR_NETWORK|ERR_TIMED_OUT|ERR_EMPTY/.test(error);
-      if (!esDeRed || intento === 3) break;
-      await page.waitForTimeout(4000 * intento);   // dejamos respirar al proxy
+      if (!esDeRed || intento === 4) break;
+      await page.waitForTimeout(8000 * intento);   // dejamos respirar al proxy
     }
   }
   const segundosHastaLoad = (Date.now() - t0) / 1000;
@@ -116,6 +119,7 @@ async function medirPagina(ctx, ruta, esProducto) {
   try { await page.screenshot({ path: `${RAIZ}/${capturaRuta}` }); } catch { /* sin captura */ }
 
   await page.close();
+  await ctx.close();
 
   return {
     ruta, url: base + ruta, esProducto, estado, error,
@@ -165,15 +169,16 @@ function avisosDe(m) {
   return a;
 }
 
+const opcionesDeMovil = () => ({
+  viewport: { width: lim.anchoMovil, height: lim.altoMovil },
+  isMobile: true, hasTouch: true, locale: 'es-ES',
+  userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+});
+
 async function main() {
   const chromium = await cargarNavegador();
   const navegador = await chromium.launch({ args: ['--no-sandbox'] });
   const api = await clienteDePeticiones();
-  const ctx = await navegador.newContext({
-    viewport: { width: lim.anchoMovil, height: lim.altoMovil },
-    isMobile: true, hasTouch: true, locale: 'es-ES',
-    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
-  });
 
   // Qué páginas tocan
   let rutas = [];
@@ -193,10 +198,10 @@ async function main() {
   const paginas = [];
   for (const ruta of rutas) {
     process.stdout.write(`   ${ruta} … `);
-    const m = await medirPagina(ctx, ruta, ruta.startsWith('/products/'));
+    const m = await medirPagina(navegador, ruta, ruta.startsWith('/products/'));
     m.avisos = avisosDe(m);
     paginas.push(m);
-    await new Promise(r => setTimeout(r, 2500));   // una página cada vez, sin agobiar la red
+    await new Promise(r => setTimeout(r, 5000));   // una página cada vez, sin agobiar la red
     const g = m.avisos.filter(x => x.gravedad === 'grave').length;
     console.log(`${m.estado || 'sin respuesta'} · ${m.lcp || m.segundosHastaLoad}s · ${m.pesoMb}MB · ${m.avisos.length} aviso(s)${g ? ` (${g} grave)` : ''}`);
   }
@@ -204,19 +209,24 @@ async function main() {
   // Legales: existen o no
   console.log('\n   Páginas legales:');
   const legales = [];
-  for (const [nombre, ruta] of LEGALES) {
-    const resp = await api.get(base + ruta, { failOnStatusCode: false }).catch(() => null);
-    const estado = resp ? resp.status() : 0;
-    const ok = estado === 200;
-    legales.push({ nombre, ruta, estado, ok });
-    console.log(`      ${ok ? '✅' : '❌'} ${nombre}`);
+  for (const [nombre, rutas] of LEGALES) {
+    let encontrada = null, estado = 0;
+    for (const ruta of rutas) {
+      const resp = await api.get(base + ruta, { failOnStatusCode: false }).catch(() => null);
+      const codigo = resp ? resp.status() : 0;
+      if (codigo === 200) { encontrada = ruta; estado = 200; break; }
+      if (!estado) estado = codigo;
+    }
+    const ok = !!encontrada;
+    legales.push({ nombre, ruta: encontrada || rutas[0], rutasProbadas: rutas, estado, ok });
+    console.log(`      ${ok ? '✅' : '❌'} ${nombre}${ok ? `  ${encontrada}` : ''}`);
   }
   const faltan = legales.filter(l => !l.ok);
   const avisosLegales = faltan.map(l => ({
     gravedad: l.nombre === 'Contacto' ? 'medio' : 'grave',
     titulo: `Falta la página de ${l.nombre}`,
     paraQuien: 'montador-fichas',
-    arreglo: `Créala en ${l.ruta}. Meta rechaza cuentas publicitarias sin políticas visibles.`,
+    arreglo: `Créala en ${l.rutasProbadas.join(' o ')}. Meta rechaza cuentas publicitarias sin políticas visibles.`,
   }));
 
   const todos = [...paginas.flatMap(p => p.avisos), ...avisosLegales];
