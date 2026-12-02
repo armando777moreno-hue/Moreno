@@ -1,10 +1,10 @@
 {
   "tienda": "MORENO.co",
-  "fecha": "2026-12-02T11:31:47.119Z",
+  "fecha": "2026-12-02T11:37:42.541Z",
   "total": 19,
-  "listos": 17,
+  "listos": 18,
   "cuenta": {
-    "grave": 2,
+    "grave": 1,
     "medio": 33,
     "leve": 1
   },
@@ -68,6 +68,11 @@
       "titulo": "LOOPBACK APPAREL — Pantalón deportivo Baggy Sweatpant, gris cálido (Warm Grey)",
       "handle": "baggy-sweatpant-warm-grey",
       "precio": 45
+    },
+    {
+      "titulo": "Jersey de cuello alto de punto",
+      "handle": "jersey-cuello-alto-punto",
+      "precio": 94.99
     },
     {
       "titulo": "Sudadera con capucha de lavado ácido",
@@ -364,11 +369,6 @@
       "variantes": 36,
       "comprables": 36,
       "fallos": [
-        {
-          "gravedad": "grave",
-          "titulo": "Precio tachado imposible: antes 0.99 $ y ahora 94.99 $",
-          "arreglo": "Quita el precio comparativo o ponlo por encima del precio real. Así parece una estafa."
-        },
         {
           "gravedad": "medio",
           "titulo": "Descripción corta (42 palabras)",
