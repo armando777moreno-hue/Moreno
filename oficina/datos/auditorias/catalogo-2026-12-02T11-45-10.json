@@ -1,11 +1,11 @@
 {
   "tienda": "MORENO.co",
-  "fecha": "2026-12-02T11:40:07.872Z",
+  "fecha": "2026-12-02T11:45:10.072Z",
   "total": 18,
   "listos": 18,
   "cuenta": {
     "grave": 0,
-    "medio": 32,
+    "medio": 31,
     "leve": 0
   },
   "listosParaAnunciar": [
@@ -15,7 +15,7 @@
       "precio": 39.99
     },
     {
-      "titulo": "Wallet Tracker Card",
+      "titulo": "Tarjeta localizadora para la cartera — fina como dos tarjetas de crédito",
       "handle": "wallet-tracker-card",
       "precio": 49.95
     },
@@ -113,12 +113,12 @@
       "fallos": []
     },
     {
-      "titulo": "Wallet Tracker Card",
+      "titulo": "Tarjeta localizadora para la cartera — fina como dos tarjetas de crédito",
       "handle": "wallet-tracker-card",
       "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/wallet-tracker-card",
       "precio": 49.95,
       "fotos": 1,
-      "palabras": 241,
+      "palabras": 224,
       "variantes": 1,
       "comprables": 1,
       "fallos": [
@@ -126,11 +126,6 @@
           "gravedad": "medio",
           "titulo": "Solo 1 foto(s)",
           "arreglo": "Sube 4-6: producto en uso, detalle, escala y tabla de medidas."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "La ficha está en inglés y la tienda en español",
-          "arreglo": "Tradúcela: el cliente no compra lo que no entiende."
         }
       ]
     },
