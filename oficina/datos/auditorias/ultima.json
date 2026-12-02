@@ -1,11 +1,11 @@
 {
   "tienda": "MORENO.co",
   "dominio": "autods-user-store-52230-g0uyjwy5.myshopify.com",
-  "fecha": "2026-12-02T11:31:42.401Z",
-  "nota": 57,
+  "fecha": "2026-12-02T11:40:04.625Z",
+  "nota": 67,
   "cuenta": {
     "grave": 0,
-    "medio": 8,
+    "medio": 6,
     "leve": 3
   },
   "paginas": [
@@ -15,14 +15,14 @@
       "esProducto": false,
       "estado": 200,
       "error": null,
-      "segundosHastaLoad": 2.51,
-      "ttfb": 0.26,
-      "dom": 2.04,
-      "fcp": 0.88,
+      "segundosHastaLoad": 2.79,
+      "ttfb": 0.24,
+      "dom": 2.07,
+      "fcp": 0.84,
       "lcp": null,
-      "pesoMb": 1.82,
-      "pesoImagenesMb": 0.28,
-      "numImagenes": 15,
+      "pesoMb": 1.84,
+      "pesoImagenesMb": 0.29,
+      "numImagenes": 16,
       "imagenMasPesada": {
         "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/FA26_1010_CLAY-SKULL_07.jpg",
         "kb": 50
@@ -35,13 +35,13 @@
       "botonPixelesAbajo": null,
       "precioSinScroll": false,
       "agotado": false,
-      "numFotosProducto": 10,
+      "numFotosProducto": 11,
       "desbordeHorizontal": false,
       "anchoDocumento": 390,
       "tieneViewport": true,
       "tieneResenas": false,
-      "palabras": 176,
-      "captura": "datos/auditorias/2026-12-02T11-31-00_.png",
+      "palabras": 182,
+      "captura": "datos/auditorias/2026-12-02T11-39-22_.png",
       "avisos": []
     },
     {
@@ -50,12 +50,12 @@
       "esProducto": true,
       "estado": 200,
       "error": null,
-      "segundosHastaLoad": 3.02,
-      "ttfb": 0.23,
-      "dom": 2.41,
-      "fcp": 0.62,
+      "segundosHastaLoad": 2.85,
+      "ttfb": 0.25,
+      "dom": 2.38,
+      "fcp": 0.8,
       "lcp": null,
-      "pesoMb": 2.53,
+      "pesoMb": 2.52,
       "pesoImagenesMb": 0.86,
       "numImagenes": 14,
       "imagenMasPesada": {
@@ -70,13 +70,13 @@
       "botonPixelesAbajo": 177,
       "precioSinScroll": false,
       "agotado": false,
-      "numFotosProducto": 64,
+      "numFotosProducto": 65,
       "desbordeHorizontal": false,
       "anchoDocumento": 390,
       "tieneViewport": true,
       "tieneResenas": false,
       "palabras": 144,
-      "captura": "datos/auditorias/2026-12-02T11-31-11_products_hip-hop-creative-owl-zircon-encrusted-ring.png",
+      "captura": "datos/auditorias/2026-12-02T11-39-33_products_hip-hop-creative-owl-zircon-encrusted-ring.png",
       "avisos": [
         {
           "gravedad": "medio",
@@ -95,72 +95,6 @@
           "titulo": "No se ven reseñas",
           "paraQuien": "montador-fichas",
           "arreglo": "Añade reseñas: sube mucho la conversión en frío."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "La página tarda 3.02s (límite 3s)",
-          "paraQuien": "montador-fichas",
-          "arreglo": "Comprime las fotos y quita apps que no uses."
-        }
-      ]
-    },
-    {
-      "ruta": "/products/camiseta-algodon",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/camiseta-algodon",
-      "esProducto": true,
-      "estado": 200,
-      "error": null,
-      "segundosHastaLoad": 3.36,
-      "ttfb": 0.5,
-      "dom": 2.38,
-      "fcp": 1.07,
-      "lcp": null,
-      "pesoMb": 1.8,
-      "pesoImagenesMb": 0.12,
-      "numImagenes": 6,
-      "imagenMasPesada": {
-        "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/de2ba38a-4bf3-4406-9ce2-956b923038c6.jpg",
-        "kb": 51
-      },
-      "botonExiste": true,
-      "botonTexto": "Add to cart",
-      "botonDesactivado": false,
-      "botonOculto": false,
-      "botonSinScroll": true,
-      "botonPixelesAbajo": 0,
-      "precioSinScroll": false,
-      "agotado": false,
-      "numFotosProducto": 33,
-      "desbordeHorizontal": false,
-      "anchoDocumento": 390,
-      "tieneViewport": true,
-      "tieneResenas": false,
-      "palabras": 83,
-      "captura": "datos/auditorias/2026-12-02T11-31-23_products_camiseta-algodon.png",
-      "avisos": [
-        {
-          "gravedad": "medio",
-          "titulo": "El precio no se ve sin bajar en móvil",
-          "paraQuien": "montador-fichas",
-          "arreglo": "Coloca el precio junto al título, arriba."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "Ficha muy corta (83 palabras)",
-          "paraQuien": "redactor-anuncios",
-          "arreglo": "Escribe beneficios, qué incluye, envío y garantía."
-        },
-        {
-          "gravedad": "leve",
-          "titulo": "No se ven reseñas",
-          "paraQuien": "montador-fichas",
-          "arreglo": "Añade reseñas: sube mucho la conversión en frío."
-        },
-        {
-          "gravedad": "medio",
-          "titulo": "La página tarda 3.36s (límite 3s)",
-          "paraQuien": "montador-fichas",
-          "arreglo": "Comprime las fotos y quita apps que no uses."
         }
       ]
     },
@@ -170,10 +104,10 @@
       "esProducto": true,
       "estado": 200,
       "error": null,
-      "segundosHastaLoad": 2.74,
-      "ttfb": 0.23,
+      "segundosHastaLoad": 2.85,
+      "ttfb": 0.32,
       "dom": 2.23,
-      "fcp": 0.66,
+      "fcp": 0.77,
       "lcp": null,
       "pesoMb": 2.08,
       "pesoImagenesMb": 0.42,
@@ -190,17 +124,71 @@
       "botonPixelesAbajo": 250,
       "precioSinScroll": false,
       "agotado": false,
-      "numFotosProducto": 44,
+      "numFotosProducto": 45,
       "desbordeHorizontal": false,
       "anchoDocumento": 390,
       "tieneViewport": true,
       "tieneResenas": false,
       "palabras": 163,
-      "captura": "datos/auditorias/2026-12-02T11-31-35_products_collar-espinas-ojos-rojos.png",
+      "captura": "datos/auditorias/2026-12-02T11-39-44_products_collar-espinas-ojos-rojos.png",
       "avisos": [
         {
           "gravedad": "medio",
           "titulo": "Hay que bajar 250px en móvil para ver el botón",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "El precio no se ve sin bajar en móvil",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Coloca el precio junto al título, arriba."
+        },
+        {
+          "gravedad": "leve",
+          "titulo": "No se ven reseñas",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+        }
+      ]
+    },
+    {
+      "ruta": "/products/cria-cuervos-oversized-art-tee",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/cria-cuervos-oversized-art-tee",
+      "esProducto": true,
+      "estado": 200,
+      "error": null,
+      "segundosHastaLoad": 2.92,
+      "ttfb": 0.25,
+      "dom": 2.31,
+      "fcp": 0.7,
+      "lcp": null,
+      "pesoMb": 1.74,
+      "pesoImagenesMb": 0.08,
+      "numImagenes": 6,
+      "imagenMasPesada": {
+        "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/cria-cuervos-cream-detalle.jpg",
+        "kb": 26
+      },
+      "botonExiste": true,
+      "botonTexto": "Add to cart",
+      "botonDesactivado": false,
+      "botonOculto": false,
+      "botonSinScroll": false,
+      "botonPixelesAbajo": 177,
+      "precioSinScroll": false,
+      "agotado": false,
+      "numFotosProducto": 33,
+      "desbordeHorizontal": false,
+      "anchoDocumento": 390,
+      "tieneViewport": true,
+      "tieneResenas": false,
+      "palabras": 169,
+      "captura": "datos/auditorias/2026-12-02T11-39-56_products_cria-cuervos-oversized-art-tee.png",
+      "avisos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Hay que bajar 177px en móvil para ver el botón",
           "paraQuien": "montador-fichas",
           "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
         },
@@ -292,21 +280,15 @@
     },
     {
       "gravedad": "medio",
-      "titulo": "La página tarda 3.02s (límite 3s)",
+      "titulo": "Hay que bajar 250px en móvil para ver el botón",
       "paraQuien": "montador-fichas",
-      "arreglo": "Comprime las fotos y quita apps que no uses."
+      "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
     },
     {
       "gravedad": "medio",
       "titulo": "El precio no se ve sin bajar en móvil",
       "paraQuien": "montador-fichas",
       "arreglo": "Coloca el precio junto al título, arriba."
-    },
-    {
-      "gravedad": "medio",
-      "titulo": "Ficha muy corta (83 palabras)",
-      "paraQuien": "redactor-anuncios",
-      "arreglo": "Escribe beneficios, qué incluye, envío y garantía."
     },
     {
       "gravedad": "leve",
@@ -316,13 +298,7 @@
     },
     {
       "gravedad": "medio",
-      "titulo": "La página tarda 3.36s (límite 3s)",
-      "paraQuien": "montador-fichas",
-      "arreglo": "Comprime las fotos y quita apps que no uses."
-    },
-    {
-      "gravedad": "medio",
-      "titulo": "Hay que bajar 250px en móvil para ver el botón",
+      "titulo": "Hay que bajar 177px en móvil para ver el botón",
       "paraQuien": "montador-fichas",
       "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
     },

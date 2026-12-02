@@ -1,12 +1,12 @@
 {
   "tienda": "MORENO.co",
-  "fecha": "2026-12-02T11:37:42.541Z",
-  "total": 19,
+  "fecha": "2026-12-02T11:40:07.872Z",
+  "total": 18,
   "listos": 18,
   "cuenta": {
-    "grave": 1,
-    "medio": 33,
-    "leve": 1
+    "grave": 0,
+    "medio": 32,
+    "leve": 0
   },
   "listosParaAnunciar": [
     {
@@ -405,33 +405,6 @@
           "gravedad": "medio",
           "titulo": "Sigue puesta la descripción del proveedor",
           "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
-        }
-      ]
-    },
-    {
-      "titulo": "CAMISETA ALGODON",
-      "handle": "camiseta-algodon",
-      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/camiseta-algodon",
-      "precio": 30,
-      "fotos": 1,
-      "palabras": 1,
-      "variantes": 1,
-      "comprables": 1,
-      "fallos": [
-        {
-          "gravedad": "medio",
-          "titulo": "Solo 1 foto(s)",
-          "arreglo": "Sube 4-6: producto en uso, detalle, escala y tabla de medidas."
-        },
-        {
-          "gravedad": "grave",
-          "titulo": "Descripción de relleno (\"...…\")",
-          "arreglo": "Reescríbela entera: ahora mismo no dice nada."
-        },
-        {
-          "gravedad": "leve",
-          "titulo": "Título todo en mayúsculas (\"CAMISETA ALGODON\")",
-          "arreglo": "Escríbelo normal: en mayúsculas parece un borrador."
         }
       ]
     },
