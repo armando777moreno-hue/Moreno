@@ -12,7 +12,7 @@
  * OJO: Meta bloquea las IP de servidores. Este trabajador tiene que correr en
  * TU ordenador, no en una sesión en la nube. Si ve un bloqueo, te lo dice.
  */
-import { cargarNavegador, leerConfig, guardar, argumentos, sello } from './lib/comun.mjs';
+import { cargarNavegador, leerConfig, guardar, argumentos, sello, RAIZ } from './lib/comun.mjs';
 
 const args = argumentos();
 const cfg = leerConfig();
@@ -108,7 +108,7 @@ async function main() {
   const alarmas = unicos.filter(a => a.dias != null && a.dias >= diasAlarma)
                         .sort((a, b) => b.dias - a.dias);
 
-  await page.screenshot({ path: `${process.env.PWD || '.'}/radar-${sello()}.png` }).catch(() => {});
+  await page.screenshot({ path: `${RAIZ}/datos/radar/captura-${sello()}.png`, fullPage: true }).catch(() => {});
   await navegador.close();
 
   console.log(`   ${unicos.length} anuncio(s) leídos · ${alarmas.length} con ${diasAlarma}+ días activos\n`);

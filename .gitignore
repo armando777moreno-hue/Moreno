@@ -1,6 +1,5 @@
-# Capturas de las auditorías: pesan y se regeneran solas
+# Capturas de pantalla: pesan y se regeneran solas
 oficina/datos/**/*.png
-radar-*.png
 
 node_modules/
 .DS_Store
