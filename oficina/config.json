@@ -1,0 +1,33 @@
+{
+  "tienda": {
+    "nombre": "MORENO.co",
+    "dominio": "autods-user-store-52230-g0uyjwy5.myshopify.com",
+    "moneda": "USD",
+    "pais": "US",
+    "zonaHoraria": "EST",
+    "idiomaFichas": "es"
+  },
+  "auditoria": {
+    "segundosMaximosDeCarga": 3.0,
+    "pesoMaximoMb": 3.0,
+    "pesoMaximoImagenKb": 400,
+    "anchoMovil": 390,
+    "altoMovil": 844
+  },
+  "radar": {
+    "paises": ["ES", "US"],
+    "diasParaDarLaAlarma": 77,
+    "minimoVersionesPorAnuncio": 3
+  },
+  "anuncios": {
+    "versionesPorProducto": 10,
+    "segundosDelGancho": 1
+  },
+  "meta": {
+    "versionApi": "v21.0",
+    "idCuentaPublicitaria": "",
+    "idPagina": "",
+    "idPixel": "",
+    "tokenEnVariable": "META_ACCESS_TOKEN"
+  }
+}

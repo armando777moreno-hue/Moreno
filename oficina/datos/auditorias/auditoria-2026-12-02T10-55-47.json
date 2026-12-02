@@ -1,0 +1,340 @@
+{
+  "tienda": "MORENO.co",
+  "dominio": "autods-user-store-52230-g0uyjwy5.myshopify.com",
+  "fecha": "2026-12-02T10:55:47.332Z",
+  "nota": 0,
+  "cuenta": {
+    "grave": 5,
+    "medio": 6,
+    "leve": 3
+  },
+  "paginas": [
+    {
+      "ruta": "/",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/",
+      "esProducto": false,
+      "estado": 200,
+      "error": null,
+      "segundosHastaLoad": 2.72,
+      "ttfb": 0.25,
+      "dom": 1.98,
+      "fcp": 0.79,
+      "lcp": null,
+      "pesoMb": 1.79,
+      "pesoImagenesMb": 0.24,
+      "numImagenes": 15,
+      "imagenMasPesada": {
+        "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/FA26_1010_CLAY-SKULL_07.jpg",
+        "kb": 50
+      },
+      "botonExiste": false,
+      "botonTexto": null,
+      "botonDesactivado": null,
+      "botonOculto": null,
+      "botonSinScroll": null,
+      "botonPixelesAbajo": null,
+      "precioSinScroll": false,
+      "agotado": true,
+      "numFotosProducto": 10,
+      "desbordeHorizontal": false,
+      "anchoDocumento": 390,
+      "tieneViewport": true,
+      "tieneResenas": false,
+      "palabras": 190,
+      "captura": "datos/auditorias/2026-12-02T10-55-20_.png",
+      "avisos": []
+    },
+    {
+      "ruta": "/products/hip-hop-creative-owl-zircon-encrusted-ring",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/hip-hop-creative-owl-zircon-encrusted-ring",
+      "esProducto": true,
+      "estado": 200,
+      "error": null,
+      "segundosHastaLoad": 1.81,
+      "ttfb": 0.23,
+      "dom": 1.61,
+      "fcp": 0.66,
+      "lcp": null,
+      "pesoMb": 1.21,
+      "pesoImagenesMb": 0.85,
+      "numImagenes": 14,
+      "imagenMasPesada": {
+        "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/O1CN01Ew8u0s1vqe2DmXF9p__2452566224-0-cib.jpg",
+        "kb": 102
+      },
+      "botonExiste": true,
+      "botonTexto": "Add to cart",
+      "botonDesactivado": false,
+      "botonOculto": false,
+      "botonSinScroll": false,
+      "botonPixelesAbajo": 177,
+      "precioSinScroll": false,
+      "agotado": false,
+      "numFotosProducto": 64,
+      "desbordeHorizontal": false,
+      "anchoDocumento": 390,
+      "tieneViewport": true,
+      "tieneResenas": false,
+      "palabras": 144,
+      "captura": "datos/auditorias/2026-12-02T10-55-28_products_hip-hop-creative-owl-zircon-encrusted-ring.png",
+      "avisos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Hay que bajar 177px en móvil para ver el botón",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "El precio no se ve sin bajar en móvil",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Coloca el precio junto al título, arriba."
+        },
+        {
+          "gravedad": "leve",
+          "titulo": "No se ven reseñas",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+        }
+      ]
+    },
+    {
+      "ruta": "/products/c-collection-calfskin-penny-loafer-brown",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/c-collection-calfskin-penny-loafer-brown",
+      "esProducto": true,
+      "estado": 200,
+      "error": null,
+      "segundosHastaLoad": 0.9,
+      "ttfb": 0.31,
+      "dom": 0.73,
+      "fcp": 0.46,
+      "lcp": null,
+      "pesoMb": 0.33,
+      "pesoImagenesMb": 0.11,
+      "numImagenes": 3,
+      "imagenMasPesada": {
+        "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/014-1160-Brown-2.jpg",
+        "kb": 47
+      },
+      "botonExiste": true,
+      "botonTexto": "Sold out",
+      "botonDesactivado": true,
+      "botonOculto": false,
+      "botonSinScroll": false,
+      "botonPixelesAbajo": 243,
+      "precioSinScroll": false,
+      "agotado": true,
+      "numFotosProducto": 26,
+      "desbordeHorizontal": false,
+      "anchoDocumento": 390,
+      "tieneViewport": true,
+      "tieneResenas": false,
+      "palabras": 149,
+      "captura": "datos/auditorias/2026-12-02T10-55-35_products_c-collection-calfskin-penny-loafer-brown.png",
+      "avisos": [
+        {
+          "gravedad": "grave",
+          "titulo": "El botón de comprar está desactivado",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Suele ser inventario 0: repón stock o marca \"seguir vendiendo sin existencias\"."
+        },
+        {
+          "gravedad": "grave",
+          "titulo": "La página dice \"agotado\"",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Producto activo sin stock: pausa el producto o repón inventario antes de gastar en anuncios."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Hay que bajar 243px en móvil para ver el botón",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "El precio no se ve sin bajar en móvil",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Coloca el precio junto al título, arriba."
+        },
+        {
+          "gravedad": "leve",
+          "titulo": "No se ven reseñas",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+        }
+      ]
+    },
+    {
+      "ruta": "/products/camiseta-algodon",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/camiseta-algodon",
+      "esProducto": true,
+      "estado": 200,
+      "error": null,
+      "segundosHastaLoad": 1.98,
+      "ttfb": 0.63,
+      "dom": 0.95,
+      "fcp": 0.86,
+      "lcp": null,
+      "pesoMb": 0.33,
+      "pesoImagenesMb": 0.12,
+      "numImagenes": 6,
+      "imagenMasPesada": {
+        "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/cdn/shop/files/de2ba38a-4bf3-4406-9ce2-956b923038c6.jpg",
+        "kb": 51
+      },
+      "botonExiste": true,
+      "botonTexto": "Add to cart",
+      "botonDesactivado": false,
+      "botonOculto": false,
+      "botonSinScroll": true,
+      "botonPixelesAbajo": 0,
+      "precioSinScroll": false,
+      "agotado": false,
+      "numFotosProducto": 37,
+      "desbordeHorizontal": false,
+      "anchoDocumento": 390,
+      "tieneViewport": true,
+      "tieneResenas": false,
+      "palabras": 83,
+      "captura": "datos/auditorias/2026-12-02T10-55-43_products_camiseta-algodon.png",
+      "avisos": [
+        {
+          "gravedad": "medio",
+          "titulo": "El precio no se ve sin bajar en móvil",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Coloca el precio junto al título, arriba."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Ficha muy corta (83 palabras)",
+          "paraQuien": "redactor-anuncios",
+          "arreglo": "Escribe beneficios, qué incluye, envío y garantía."
+        },
+        {
+          "gravedad": "leve",
+          "titulo": "No se ven reseñas",
+          "paraQuien": "montador-fichas",
+          "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+        }
+      ]
+    }
+  ],
+  "legales": [
+    {
+      "nombre": "Privacidad",
+      "ruta": "/policies/privacy-policy",
+      "estado": 200,
+      "ok": true
+    },
+    {
+      "nombre": "Devoluciones",
+      "ruta": "/policies/refund-policy",
+      "estado": 404,
+      "ok": false
+    },
+    {
+      "nombre": "Términos",
+      "ruta": "/policies/terms-of-service",
+      "estado": 404,
+      "ok": false
+    },
+    {
+      "nombre": "Envíos",
+      "ruta": "/policies/shipping-policy",
+      "estado": 404,
+      "ok": false
+    },
+    {
+      "nombre": "Contacto",
+      "ruta": "/pages/contact",
+      "estado": 200,
+      "ok": true
+    }
+  ],
+  "avisos": [
+    {
+      "gravedad": "medio",
+      "titulo": "Hay que bajar 177px en móvil para ver el botón",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
+    },
+    {
+      "gravedad": "medio",
+      "titulo": "El precio no se ve sin bajar en móvil",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Coloca el precio junto al título, arriba."
+    },
+    {
+      "gravedad": "leve",
+      "titulo": "No se ven reseñas",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+    },
+    {
+      "gravedad": "grave",
+      "titulo": "El botón de comprar está desactivado",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Suele ser inventario 0: repón stock o marca \"seguir vendiendo sin existencias\"."
+    },
+    {
+      "gravedad": "grave",
+      "titulo": "La página dice \"agotado\"",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Producto activo sin stock: pausa el producto o repón inventario antes de gastar en anuncios."
+    },
+    {
+      "gravedad": "medio",
+      "titulo": "Hay que bajar 243px en móvil para ver el botón",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Sube el bloque de compra o añade un botón fijo en móvil."
+    },
+    {
+      "gravedad": "medio",
+      "titulo": "El precio no se ve sin bajar en móvil",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Coloca el precio junto al título, arriba."
+    },
+    {
+      "gravedad": "leve",
+      "titulo": "No se ven reseñas",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+    },
+    {
+      "gravedad": "medio",
+      "titulo": "El precio no se ve sin bajar en móvil",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Coloca el precio junto al título, arriba."
+    },
+    {
+      "gravedad": "medio",
+      "titulo": "Ficha muy corta (83 palabras)",
+      "paraQuien": "redactor-anuncios",
+      "arreglo": "Escribe beneficios, qué incluye, envío y garantía."
+    },
+    {
+      "gravedad": "leve",
+      "titulo": "No se ven reseñas",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Añade reseñas: sube mucho la conversión en frío."
+    },
+    {
+      "gravedad": "grave",
+      "titulo": "Falta la página de Devoluciones",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Créala en /policies/refund-policy. Meta rechaza cuentas publicitarias sin políticas visibles."
+    },
+    {
+      "gravedad": "grave",
+      "titulo": "Falta la página de Términos",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Créala en /policies/terms-of-service. Meta rechaza cuentas publicitarias sin políticas visibles."
+    },
+    {
+      "gravedad": "grave",
+      "titulo": "Falta la página de Envíos",
+      "paraQuien": "montador-fichas",
+      "arreglo": "Créala en /policies/shipping-policy. Meta rechaza cuentas publicitarias sin políticas visibles."
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "tienda": "MORENO.co",
+  "fecha": "2026-12-02T10:57:25.762Z",
+  "total": 23,
+  "listos": 17,
+  "cuenta": {
+    "grave": 7,
+    "medio": 41,
+    "leve": 1
+  },
+  "listosParaAnunciar": [
+    {
+      "titulo": "Pinza Recogedora Telescópica Plegable Con Clip Giratorio 360°",
+      "handle": "pinza-recogedora-telescopica-plegable-con-clip-giratorio-360",
+      "precio": 39.99
+    },
+    {
+      "titulo": "Wallet Tracker Card",
+      "handle": "wallet-tracker-card",
+      "precio": 49.95
+    },
+    {
+      "titulo": "Lacoste — Polo L.12.12 de piqué, ajuste clásico",
+      "handle": "lacoste-mens-l-12-12-classic-fit-short-sleeve-pique-polo-shirt",
+      "precio": 59.99
+    },
+    {
+      "titulo": "TOD'S — Mocasines penny de piel, negro",
+      "handle": "tods-mens-leather-penny-loafers",
+      "precio": 659
+    },
+    {
+      "titulo": "Wessi — Mocasines penny de piel, marrón taba",
+      "handle": "classic-brown-leather-penny-loafers-wessi",
+      "precio": 128.18
+    },
+    {
+      "titulo": "Devereux — Polo High Noon, Clay",
+      "handle": "high-noon-polo-clay",
+      "precio": 74
+    },
+    {
+      "titulo": "Pulsera de ojos y cruces con circonitas",
+      "handle": "hip-hop-zirconia-eye-cross-bracelet",
+      "precio": 29.95
+    },
+    {
+      "titulo": "Pulsera de 9 mm de diseño cuadrado con circonitas",
+      "handle": "hip-hop-9mm-square-rock-candy-zircon-bracelet",
+      "precio": 29.95
+    },
+    {
+      "titulo": "Anillo de búho con circonitas",
+      "handle": "hip-hop-creative-owl-zircon-encrusted-ring",
+      "precio": 19.95
+    },
+    {
+      "titulo": "Collar de espinas con ojos rojos y piedras engastadas",
+      "handle": "collar-espinas-ojos-rojos",
+      "precio": 59.95
+    },
+    {
+      "titulo": "Ivy + Cloth — Sudadera Oversized Corded Crew, azul marino",
+      "handle": "navy-oversized-corded-crew",
+      "precio": 55
+    },
+    {
+      "titulo": "LOOPBACK APPAREL — Pantalón deportivo Baggy Sweatpant, gris cálido (Warm Grey)",
+      "handle": "baggy-sweatpant-warm-grey",
+      "precio": 45
+    },
+    {
+      "titulo": "Sudadera con capucha de lavado ácido",
+      "handle": "adenorah-mens-hoodies-pullover-womens-oversized-y2k-fall-acid-wash-plain-cotton-heavyweight-hoodie-vintage-aesthetic-hooded-sweatshirt-green-large",
+      "precio": 94.25
+    },
+    {
+      "titulo": "Lienzo — Acid Wash Oversized Tee",
+      "handle": "lienzo-acid-wash-oversized-tee",
+      "precio": 58
+    },
+    {
+      "titulo": "Cría Cuervos — Oversized Art Tee",
+      "handle": "cria-cuervos-oversized-art-tee",
+      "precio": 40
+    },
+    {
+      "titulo": "Ojo Por Ojo — Oversized Art Tee",
+      "handle": "ojo-por-ojo-oversized-art-tee",
+      "precio": 40
+    },
+    {
+      "titulo": "Perro Que Ladra — Oversized Art Tee",
+      "handle": "perro-que-ladra-oversized-art-tee",
+      "precio": 40
+    }
+  ],
+  "fichas": [
+    {
+      "titulo": "Pinza Recogedora Telescópica Plegable Con Clip Giratorio 360°",
+      "handle": "pinza-recogedora-telescopica-plegable-con-clip-giratorio-360",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/pinza-recogedora-telescopica-plegable-con-clip-giratorio-360",
+      "precio": 39.99,
+      "fotos": 9,
+      "palabras": 132,
+      "variantes": 3,
+      "comprables": 3,
+      "fallos": []
+    },
+    {
+      "titulo": "Wallet Tracker Card",
+      "handle": "wallet-tracker-card",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/wallet-tracker-card",
+      "precio": 49.95,
+      "fotos": 1,
+      "palabras": 241,
+      "variantes": 1,
+      "comprables": 1,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Solo 1 foto(s)",
+          "arreglo": "Sube 4-6: producto en uso, detalle, escala y tabla de medidas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "La ficha está en inglés y la tienda en español",
+          "arreglo": "Tradúcela: el cliente no compra lo que no entiende."
+        }
+      ]
+    },
+    {
+      "titulo": "Lacoste — Polo L.12.12 de piqué, ajuste clásico",
+      "handle": "lacoste-mens-l-12-12-classic-fit-short-sleeve-pique-polo-shirt",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/lacoste-mens-l-12-12-classic-fit-short-sleeve-pique-polo-shirt",
+      "precio": 59.99,
+      "fotos": 4,
+      "palabras": 101,
+      "variantes": 10,
+      "comprables": 5,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (101 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Cole Haan — Mocasín American Classics Pinch Penny, British Tan/Scotch",
+      "handle": "c38740-mens-cole-haan-american-classics-pinch-penny-loafer",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/c38740-mens-cole-haan-american-classics-pinch-penny-loafer",
+      "precio": 79.99,
+      "fotos": 9,
+      "palabras": 60,
+      "variantes": 2,
+      "comprables": 0,
+      "fallos": [
+        {
+          "gravedad": "grave",
+          "titulo": "No se puede comprar: ninguna talla/color disponible",
+          "arreglo": "Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (60 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Cole Haan — Mocasín American Classics Pinch Penny, Dark Chocolate/Oat/Mesquite",
+      "handle": "c37771-mens-cole-haan-american-classics-pinch-penny-loafer",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/c37771-mens-cole-haan-american-classics-pinch-penny-loafer",
+      "precio": 79.99,
+      "fotos": 9,
+      "palabras": 62,
+      "variantes": 4,
+      "comprables": 0,
+      "fallos": [
+        {
+          "gravedad": "grave",
+          "titulo": "No se puede comprar: ninguna talla/color disponible",
+          "arreglo": "Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (62 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "TOD'S — Mocasines penny de piel, negro",
+      "handle": "tods-mens-leather-penny-loafers",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/tods-mens-leather-penny-loafers",
+      "precio": 659,
+      "fotos": 5,
+      "palabras": 61,
+      "variantes": 8,
+      "comprables": 8,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (61 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "C&E Fashions — Mocasines penny C Collection de piel de becerro, marrón",
+      "handle": "c-collection-calfskin-penny-loafer-brown",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/c-collection-calfskin-penny-loafer-brown",
+      "precio": 289,
+      "fotos": 3,
+      "palabras": 80,
+      "variantes": 13,
+      "comprables": 0,
+      "fallos": [
+        {
+          "gravedad": "grave",
+          "titulo": "No se puede comprar: ninguna talla/color disponible",
+          "arreglo": "Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (80 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Wessi — Mocasines penny de piel, marrón taba",
+      "handle": "classic-brown-leather-penny-loafers-wessi",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/classic-brown-leather-penny-loafers-wessi",
+      "precio": 128.18,
+      "fotos": 5,
+      "palabras": 70,
+      "variantes": 5,
+      "comprables": 5,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (70 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Devereux — Polo High Noon, Clay",
+      "handle": "high-noon-polo-clay",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/high-noon-polo-clay",
+      "precio": 74,
+      "fotos": 8,
+      "palabras": 76,
+      "variantes": 5,
+      "comprables": 4,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (76 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Pulsera de ojos y cruces con circonitas",
+      "handle": "hip-hop-zirconia-eye-cross-bracelet",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/hip-hop-zirconia-eye-cross-bracelet",
+      "precio": 29.95,
+      "fotos": 10,
+      "palabras": 58,
+      "variantes": 4,
+      "comprables": 4,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (58 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Pulsera de 9 mm de diseño cuadrado con circonitas",
+      "handle": "hip-hop-9mm-square-rock-candy-zircon-bracelet",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/hip-hop-9mm-square-rock-candy-zircon-bracelet",
+      "precio": 29.95,
+      "fotos": 9,
+      "palabras": 66,
+      "variantes": 6,
+      "comprables": 6,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (66 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Anillo de búho con circonitas",
+      "handle": "hip-hop-creative-owl-zircon-encrusted-ring",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/hip-hop-creative-owl-zircon-encrusted-ring",
+      "precio": 19.95,
+      "fotos": 14,
+      "palabras": 62,
+      "variantes": 10,
+      "comprables": 10,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (62 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Collar de espinas con ojos rojos y piedras engastadas",
+      "handle": "collar-espinas-ojos-rojos",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/collar-espinas-ojos-rojos",
+      "precio": 59.95,
+      "fotos": 8,
+      "palabras": 73,
+      "variantes": 3,
+      "comprables": 3,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (73 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Ivy + Cloth — Sudadera Oversized Corded Crew, azul marino",
+      "handle": "navy-oversized-corded-crew",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/navy-oversized-corded-crew",
+      "precio": 55,
+      "fotos": 3,
+      "palabras": 112,
+      "variantes": 4,
+      "comprables": 4,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (112 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "LOOPBACK APPAREL — Pantalón deportivo Baggy Sweatpant, gris cálido (Warm Grey)",
+      "handle": "baggy-sweatpant-warm-grey",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/baggy-sweatpant-warm-grey",
+      "precio": 45,
+      "fotos": 6,
+      "palabras": 57,
+      "variantes": 5,
+      "comprables": 2,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Solo 2 de 5 opciones disponibles",
+          "arreglo": "Quita las opciones agotadas de la ficha para que no choque el cliente."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (57 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Jersey oversize de cuello alto",
+      "handle": "jersey-oversize-cuello-alto",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/jersey-oversize-cuello-alto",
+      "precio": 44.99,
+      "fotos": 6,
+      "palabras": 38,
+      "variantes": 8,
+      "comprables": 0,
+      "fallos": [
+        {
+          "gravedad": "grave",
+          "titulo": "No se puede comprar: ninguna talla/color disponible",
+          "arreglo": "Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado."
+        },
+        {
+          "gravedad": "grave",
+          "titulo": "Precio tachado imposible: antes 0.99 $ y ahora 46.99 $",
+          "arreglo": "Quita el precio comparativo o ponlo por encima del precio real. Así parece una estafa."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (38 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Jersey de cuello alto de punto",
+      "handle": "jersey-cuello-alto-punto",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/jersey-cuello-alto-punto",
+      "precio": 94.99,
+      "fotos": 8,
+      "palabras": 42,
+      "variantes": 36,
+      "comprables": 36,
+      "fallos": [
+        {
+          "gravedad": "grave",
+          "titulo": "Precio tachado imposible: antes 0.99 $ y ahora 94.99 $",
+          "arreglo": "Quita el precio comparativo o ponlo por encima del precio real. Así parece una estafa."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (42 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "Sudadera con capucha de lavado ácido",
+      "handle": "adenorah-mens-hoodies-pullover-womens-oversized-y2k-fall-acid-wash-plain-cotton-heavyweight-hoodie-vintage-aesthetic-hooded-sweatshirt-green-large",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/adenorah-mens-hoodies-pullover-womens-oversized-y2k-fall-acid-wash-plain-cotton-heavyweight-hoodie-vintage-aesthetic-hooded-sweatshirt-green-large",
+      "precio": 94.25,
+      "fotos": 1,
+      "palabras": 28,
+      "variantes": 1,
+      "comprables": 1,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Solo 1 foto(s)",
+          "arreglo": "Sube 4-6: producto en uso, detalle, escala y tabla de medidas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (28 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        },
+        {
+          "gravedad": "medio",
+          "titulo": "Sigue puesta la descripción del proveedor",
+          "arreglo": "Reescríbela en tu voz y en beneficios: \"según el proveedor\" le dice al cliente que esto es reventa."
+        }
+      ]
+    },
+    {
+      "titulo": "CAMISETA ALGODON",
+      "handle": "camiseta-algodon",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/camiseta-algodon",
+      "precio": 30,
+      "fotos": 1,
+      "palabras": 1,
+      "variantes": 1,
+      "comprables": 1,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Solo 1 foto(s)",
+          "arreglo": "Sube 4-6: producto en uso, detalle, escala y tabla de medidas."
+        },
+        {
+          "gravedad": "grave",
+          "titulo": "Descripción de relleno (\"...…\")",
+          "arreglo": "Reescríbela entera: ahora mismo no dice nada."
+        },
+        {
+          "gravedad": "leve",
+          "titulo": "Título todo en mayúsculas (\"CAMISETA ALGODON\")",
+          "arreglo": "Escríbelo normal: en mayúsculas parece un borrador."
+        }
+      ]
+    },
+    {
+      "titulo": "Lienzo — Acid Wash Oversized Tee",
+      "handle": "lienzo-acid-wash-oversized-tee",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/lienzo-acid-wash-oversized-tee",
+      "precio": 58,
+      "fotos": 25,
+      "palabras": 100,
+      "variantes": 138,
+      "comprables": 138,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (100 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        }
+      ]
+    },
+    {
+      "titulo": "Cría Cuervos — Oversized Art Tee",
+      "handle": "cria-cuervos-oversized-art-tee",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/cria-cuervos-oversized-art-tee",
+      "precio": 40,
+      "fotos": 6,
+      "palabras": 97,
+      "variantes": 12,
+      "comprables": 12,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (97 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        }
+      ]
+    },
+    {
+      "titulo": "Ojo Por Ojo — Oversized Art Tee",
+      "handle": "ojo-por-ojo-oversized-art-tee",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/ojo-por-ojo-oversized-art-tee",
+      "precio": 40,
+      "fotos": 6,
+      "palabras": 92,
+      "variantes": 12,
+      "comprables": 12,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (92 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        }
+      ]
+    },
+    {
+      "titulo": "Perro Que Ladra — Oversized Art Tee",
+      "handle": "perro-que-ladra-oversized-art-tee",
+      "url": "https://autods-user-store-52230-g0uyjwy5.myshopify.com/products/perro-que-ladra-oversized-art-tee",
+      "precio": 40,
+      "fotos": 6,
+      "palabras": 100,
+      "variantes": 12,
+      "comprables": 12,
+      "fallos": [
+        {
+          "gravedad": "medio",
+          "titulo": "Descripción corta (100 palabras)",
+          "arreglo": "Amplía a 150-250 palabras con beneficios y objeciones resueltas."
+        }
+      ]
+    }
+  ]
+}

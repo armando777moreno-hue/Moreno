@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de MORENO.co</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Tablero de taller: columna de cifras arriba, lista de partes abajo. */
+  :root{
+    --fondo:#f6f5f2; --panel:#ffffff; --tinta:#1a1a1d; --tinta-suave:#6a6a72;
+    --linea:#e3e1dc; --acento:#2f6f4f; --critico:#b4342a; --aviso:#b5751c; --bien:#2f6f4f;
+    --display:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+    --texto:'Inter',ui-sans-serif,system-ui,sans-serif;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --fondo:#141416; --panel:#1d1d20; --tinta:#f0efec; --tinta-suave:#9b9ba3;
+      --linea:#2e2e33; --acento:#5aab7f; --critico:#e2665a; --aviso:#dba63f; --bien:#5aab7f;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .envoltorio{max-width:60rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 4rem}
+  header{display:flex;flex-wrap:wrap;gap:1rem;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--linea);padding-bottom:1.25rem}
+  h1{font-family:var(--display);font-size:clamp(1.5rem,4vw,2rem);margin:0;letter-spacing:-.02em;text-wrap:balance}
+  .sello{font-size:.8rem;color:var(--tinta-suave);font-variant-numeric:tabular-nums}
+  .estado{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.75rem;padding:.6rem 1rem;border-radius:999px;font-weight:600;font-size:.95rem;
+    border:1px solid currentColor}
+  .estado.critico{color:var(--critico)} .estado.aviso{color:var(--aviso)} .estado.bien{color:var(--bien)}
+  .punto{width:.6rem;height:.6rem;border-radius:50%;background:currentColor}
+  .rejilla{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--linea);
+    border:1px solid var(--linea);border-radius:10px;overflow:hidden;margin-top:1.5rem}
+  .tile{background:var(--panel);padding:1.1rem 1rem}
+  @media (min-width:34rem){.rejilla{grid-template-columns:repeat(4,1fr)}}
+  .tile-valor{font-family:var(--display);font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  .tile-etiqueta{font-size:.78rem;color:var(--tinta-suave);margin-top:.25rem;letter-spacing:.03em;text-transform:uppercase}
+  h2{font-family:var(--display);font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-suave);margin:2.75rem 0 .85rem}
+  .parte{display:grid;grid-template-columns:auto 1fr;gap:.85rem;padding:.9rem 0;border-top:1px solid var(--linea)}
+  .parte:last-child{border-bottom:1px solid var(--linea)}
+  .franja{width:4px;border-radius:2px}
+  .franja.grave{background:var(--critico)} .franja.medio{background:var(--aviso)} .franja.leve{background:var(--tinta-suave)}
+  .parte-titulo{font-weight:600;min-width:0}
+  .parte-fuente{font-size:.78rem;color:var(--tinta-suave);margin-top:.1rem}
+  .parte-arreglo{font-size:.9rem;color:var(--tinta-suave);margin-top:.35rem;min-width:0}
+  .lista-listos{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+  .lista-listos li{background:var(--panel);border:1px solid var(--linea);border-radius:6px;padding:.4rem .7rem;font-size:.88rem}
+  .vacio{color:var(--tinta-suave);font-size:.92rem}
+  footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--linea);font-size:.82rem;color:var(--tinta-suave)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--panel);border:1px solid var(--linea);border-radius:4px;padding:.1rem .35rem}
+</style>
+</head>
+<body>
+<div class="envoltorio">
+  <header>
+    <h1>MORENO.co</h1>
+    <div class="sello">2 de diciembre de 2026 a las 11:00</div>
+  </header>
+
+  <div class="estado critico"><span class="punto"></span>Tienda parada para recibir tráfico pagado</div>
+
+  <div class="rejilla">
+    <div class="tile"><div class="tile-valor">0</div><div class="tile-etiqueta">Pedidos totales</div></div>
+    <div class="tile"><div class="tile-valor">0</div><div class="tile-etiqueta">Pedidos 30 días</div></div>
+    <div class="tile"><div class="tile-valor">17/23</div><div class="tile-etiqueta">Fichas listas</div></div>
+    <div class="tile"><div class="tile-valor">0/100</div><div class="tile-etiqueta">Nota de páginas</div></div>
+  </div>
+
+  <h2>Partes de trabajo · 12 graves, 47 medios, 4 leves</h2>
+  
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">El botón de comprar está desactivado</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Suele ser inventario 0: repón stock o marca &quot;seguir vendiendo sin existencias&quot;.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">La página dice &quot;agotado&quot;</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Producto activo sin stock: pausa el producto o repón inventario antes de gastar en anuncios.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">Falta la página de Devoluciones</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Créala en /policies/refund-policy. Meta rechaza cuentas publicitarias sin políticas visibles.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">Falta la página de Términos</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Créala en /policies/terms-of-service. Meta rechaza cuentas publicitarias sin políticas visibles.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">Falta la página de Envíos</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Créala en /policies/shipping-policy. Meta rechaza cuentas publicitarias sin políticas visibles.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">No se puede comprar: ninguna talla/color disponible</div>
+      <div class="parte-fuente">Cole Haan — Mocasín American Classics Pinch Penny, British Tan/Scotch</div>
+      <div class="parte-arreglo">Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">No se puede comprar: ninguna talla/color disponible</div>
+      <div class="parte-fuente">Cole Haan — Mocasín American Classics Pinch Penny, Dark Chocolate/Oat/Mesquite</div>
+      <div class="parte-arreglo">Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">No se puede comprar: ninguna talla/color disponible</div>
+      <div class="parte-fuente">C&amp;E Fashions — Mocasines penny C Collection de piel de becerro, marrón</div>
+      <div class="parte-arreglo">Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">No se puede comprar: ninguna talla/color disponible</div>
+      <div class="parte-fuente">Jersey oversize de cuello alto</div>
+      <div class="parte-arreglo">Pausa el producto o repón inventario. Un anuncio hacia aquí es dinero quemado.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">Precio tachado imposible: antes 0.99 $ y ahora 46.99 $</div>
+      <div class="parte-fuente">Jersey oversize de cuello alto</div>
+      <div class="parte-arreglo">Quita el precio comparativo o ponlo por encima del precio real. Así parece una estafa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">Precio tachado imposible: antes 0.99 $ y ahora 94.99 $</div>
+      <div class="parte-fuente">Jersey de cuello alto de punto</div>
+      <div class="parte-arreglo">Quita el precio comparativo o ponlo por encima del precio real. Así parece una estafa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja grave"></div>
+    <div>
+      <div class="parte-titulo">Descripción de relleno (&quot;...…&quot;)</div>
+      <div class="parte-fuente">CAMISETA ALGODON</div>
+      <div class="parte-arreglo">Reescríbela entera: ahora mismo no dice nada.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Hay que bajar 177px en móvil para ver el botón</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Sube el bloque de compra o añade un botón fijo en móvil.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">El precio no se ve sin bajar en móvil</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Coloca el precio junto al título, arriba.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Hay que bajar 243px en móvil para ver el botón</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Sube el bloque de compra o añade un botón fijo en móvil.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">El precio no se ve sin bajar en móvil</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Coloca el precio junto al título, arriba.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">El precio no se ve sin bajar en móvil</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Coloca el precio junto al título, arriba.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Ficha muy corta (83 palabras)</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Escribe beneficios, qué incluye, envío y garantía.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Solo 1 foto(s)</div>
+      <div class="parte-fuente">Wallet Tracker Card</div>
+      <div class="parte-arreglo">Sube 4-6: producto en uso, detalle, escala y tabla de medidas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">La ficha está en inglés y la tienda en español</div>
+      <div class="parte-fuente">Wallet Tracker Card</div>
+      <div class="parte-arreglo">Tradúcela: el cliente no compra lo que no entiende.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (101 palabras)</div>
+      <div class="parte-fuente">Lacoste — Polo L.12.12 de piqué, ajuste clásico</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Lacoste — Polo L.12.12 de piqué, ajuste clásico</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (60 palabras)</div>
+      <div class="parte-fuente">Cole Haan — Mocasín American Classics Pinch Penny, British Tan/Scotch</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Cole Haan — Mocasín American Classics Pinch Penny, British Tan/Scotch</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (62 palabras)</div>
+      <div class="parte-fuente">Cole Haan — Mocasín American Classics Pinch Penny, Dark Chocolate/Oat/Mesquite</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Cole Haan — Mocasín American Classics Pinch Penny, Dark Chocolate/Oat/Mesquite</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (61 palabras)</div>
+      <div class="parte-fuente">TOD'S — Mocasines penny de piel, negro</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">TOD'S — Mocasines penny de piel, negro</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (80 palabras)</div>
+      <div class="parte-fuente">C&amp;E Fashions — Mocasines penny C Collection de piel de becerro, marrón</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">C&amp;E Fashions — Mocasines penny C Collection de piel de becerro, marrón</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (70 palabras)</div>
+      <div class="parte-fuente">Wessi — Mocasines penny de piel, marrón taba</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Wessi — Mocasines penny de piel, marrón taba</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (76 palabras)</div>
+      <div class="parte-fuente">Devereux — Polo High Noon, Clay</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Devereux — Polo High Noon, Clay</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (58 palabras)</div>
+      <div class="parte-fuente">Pulsera de ojos y cruces con circonitas</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Pulsera de ojos y cruces con circonitas</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (66 palabras)</div>
+      <div class="parte-fuente">Pulsera de 9 mm de diseño cuadrado con circonitas</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Pulsera de 9 mm de diseño cuadrado con circonitas</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (62 palabras)</div>
+      <div class="parte-fuente">Anillo de búho con circonitas</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Anillo de búho con circonitas</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (73 palabras)</div>
+      <div class="parte-fuente">Collar de espinas con ojos rojos y piedras engastadas</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Collar de espinas con ojos rojos y piedras engastadas</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (112 palabras)</div>
+      <div class="parte-fuente">Ivy + Cloth — Sudadera Oversized Corded Crew, azul marino</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Ivy + Cloth — Sudadera Oversized Corded Crew, azul marino</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Solo 2 de 5 opciones disponibles</div>
+      <div class="parte-fuente">LOOPBACK APPAREL — Pantalón deportivo Baggy Sweatpant, gris cálido (Warm Grey)</div>
+      <div class="parte-arreglo">Quita las opciones agotadas de la ficha para que no choque el cliente.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (57 palabras)</div>
+      <div class="parte-fuente">LOOPBACK APPAREL — Pantalón deportivo Baggy Sweatpant, gris cálido (Warm Grey)</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">LOOPBACK APPAREL — Pantalón deportivo Baggy Sweatpant, gris cálido (Warm Grey)</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (38 palabras)</div>
+      <div class="parte-fuente">Jersey oversize de cuello alto</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Jersey oversize de cuello alto</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (42 palabras)</div>
+      <div class="parte-fuente">Jersey de cuello alto de punto</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Jersey de cuello alto de punto</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Solo 1 foto(s)</div>
+      <div class="parte-fuente">Sudadera con capucha de lavado ácido</div>
+      <div class="parte-arreglo">Sube 4-6: producto en uso, detalle, escala y tabla de medidas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (28 palabras)</div>
+      <div class="parte-fuente">Sudadera con capucha de lavado ácido</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Sigue puesta la descripción del proveedor</div>
+      <div class="parte-fuente">Sudadera con capucha de lavado ácido</div>
+      <div class="parte-arreglo">Reescríbela en tu voz y en beneficios: &quot;según el proveedor&quot; le dice al cliente que esto es reventa.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Solo 1 foto(s)</div>
+      <div class="parte-fuente">CAMISETA ALGODON</div>
+      <div class="parte-arreglo">Sube 4-6: producto en uso, detalle, escala y tabla de medidas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (100 palabras)</div>
+      <div class="parte-fuente">Lienzo — Acid Wash Oversized Tee</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (97 palabras)</div>
+      <div class="parte-fuente">Cría Cuervos — Oversized Art Tee</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (92 palabras)</div>
+      <div class="parte-fuente">Ojo Por Ojo — Oversized Art Tee</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja medio"></div>
+    <div>
+      <div class="parte-titulo">Descripción corta (100 palabras)</div>
+      <div class="parte-fuente">Perro Que Ladra — Oversized Art Tee</div>
+      <div class="parte-arreglo">Amplía a 150-250 palabras con beneficios y objeciones resueltas.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja leve"></div>
+    <div>
+      <div class="parte-titulo">No se ven reseñas</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Añade reseñas: sube mucho la conversión en frío.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja leve"></div>
+    <div>
+      <div class="parte-titulo">No se ven reseñas</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Añade reseñas: sube mucho la conversión en frío.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja leve"></div>
+    <div>
+      <div class="parte-titulo">No se ven reseñas</div>
+      <div class="parte-fuente">Páginas</div>
+      <div class="parte-arreglo">Añade reseñas: sube mucho la conversión en frío.</div>
+    </div>
+  </div>
+  <div class="parte">
+    <div class="franja leve"></div>
+    <div>
+      <div class="parte-titulo">Título todo en mayúsculas (&quot;CAMISETA ALGODON&quot;)</div>
+      <div class="parte-fuente">CAMISETA ALGODON</div>
+      <div class="parte-arreglo">Escríbelo normal: en mayúsculas parece un borrador.</div>
+    </div>
+  </div>
+
+  <h2>Listos para llevarles tráfico</h2>
+  <ul class="lista-listos"><li>Pinza Recogedora Telescópica Plegable Con Clip Giratorio 360° · 39.99 USD</li><li>Wallet Tracker Card · 49.95 USD</li><li>Lacoste — Polo L.12.12 de piqué, ajuste clásico · 59.99 USD</li><li>TOD'S — Mocasines penny de piel, negro · 659 USD</li><li>Wessi — Mocasines penny de piel, marrón taba · 128.18 USD</li><li>Devereux — Polo High Noon, Clay · 74 USD</li><li>Pulsera de ojos y cruces con circonitas · 29.95 USD</li><li>Pulsera de 9 mm de diseño cuadrado con circonitas · 29.95 USD</li><li>Anillo de búho con circonitas · 19.95 USD</li><li>Collar de espinas con ojos rojos y piedras engastadas · 59.95 USD</li><li>Ivy + Cloth — Sudadera Oversized Corded Crew, azul marino · 55 USD</li><li>LOOPBACK APPAREL — Pantalón deportivo Baggy Sweatpant, gris cálido (Warm Grey) · 45 USD</li><li>Sudadera con capucha de lavado ácido · 94.25 USD</li><li>Lienzo — Acid Wash Oversized Tee · 58 USD</li><li>Cría Cuervos — Oversized Art Tee · 40 USD</li><li>Ojo Por Ojo — Oversized Art Tee · 40 USD</li><li>Perro Que Ladra — Oversized Art Tee · 40 USD</li></ul>
+
+  <footer>
+    Lo generan los trabajadores de la oficina.
+    Para refrescarlo: <code>node oficina/scripts/auditar-tienda.mjs</code>,
+    <code>node oficina/scripts/revisar-catalogo.mjs</code> y luego
+    <code>node oficina/scripts/panel.mjs</code>.
+    <br>Datos leídos de Shopify el 2 de diciembre de 2026: la tienda todavía no tiene ningún pedido.
+  </footer>
+</div>
+</body>
+</html>
