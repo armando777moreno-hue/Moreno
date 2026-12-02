@@ -11,7 +11,7 @@ creada desde AutoDS.
 
 | Trabajador | Qué hace | Funciona hoy |
 |---|---|---|
-| **radar-productos** | Busca en la biblioteca de anuncios de Meta lo que ya se está vendiendo. Da la alarma con un anuncio de 77+ días activo. | Desde tu ordenador |
+| **radar-productos** | Busca demanda probada: productos ganadores del proveedor (AutoDS) y, desde tu ordenador, la biblioteca de anuncios de Meta. | ✅ |
 | **montador-fichas** | Sube y arregla las fichas en Shopify: título, descripción, precio, fotos, estado. | ✅ |
 | **auditor-tienda** | Pasa la tienda por el microscopio: botón de comprar, velocidad, peso, legales, cada ficha. | ✅ |
 | **redactor-anuncios** | Escribe los anuncios con el gancho en el primer segundo. | ✅ |
@@ -63,8 +63,9 @@ Y la clave, que nunca va en un archivo:
 export META_ACCESS_TOKEN="EAAG..."
 ```
 
-**Para el radar**: nada. Pero Meta bloquea las IP de servidores, así que ese
-comando tiene que correr en tu ordenador, no en una sesión en la nube.
+**Para el radar**: nada. Usa el conector de AutoDS, que ya está conectado y con el
+Product Finding Hub activo. La parte de la biblioteca de anuncios de Meta sí tiene
+que correr en tu ordenador: Meta bloquea las IP de servidores.
 
 ## Las páginas legales
 
